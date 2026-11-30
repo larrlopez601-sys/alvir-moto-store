@@ -240,7 +240,9 @@
     /* Modales en modo claro (todo blanco + texto negro) */
     body.app-theme-light #edit-user-perms-modal > div,
     body.app-theme-light #edit-product-modal > div,
-    body.app-theme-light #confirm-delete-modal > div {
+    body.app-theme-light #confirm-delete-modal > div,
+    body.app-theme-light #cashflow-detail-modal > div,
+    body.app-theme-light #confirm-cashflow-delete-modal > div {
       background-color: #ffffff !important;
       color: #000000 !important;
       border-color: #d4d4d8 !important;
@@ -249,11 +251,16 @@
     body.app-theme-light #edit-product-modal .bg-zinc-950:not(button),
     body.app-theme-light #edit-product-modal .bg-zinc-950\/70:not(button),
     body.app-theme-light #confirm-delete-modal .bg-zinc-950:not(button),
+    body.app-theme-light #cashflow-detail-modal .bg-zinc-950:not(button),
+    body.app-theme-light #confirm-cashflow-delete-modal .bg-zinc-950:not(button),
     body.app-theme-light #edit-user-perms-modal .bg-zinc-900:not(button),
     body.app-theme-light #edit-product-modal .bg-zinc-900:not(button),
+    body.app-theme-light #cashflow-detail-modal .bg-zinc-900:not(button),
     body.app-theme-light #edit-user-perms-modal .bg-zinc-800:not(button),
     body.app-theme-light #edit-product-modal .bg-zinc-800:not(button),
     body.app-theme-light #confirm-delete-modal .bg-zinc-800:not(button),
+    body.app-theme-light #cashflow-detail-modal .bg-zinc-800:not(button),
+    body.app-theme-light #confirm-cashflow-delete-modal .bg-zinc-800:not(button),
     body.app-theme-light #edit-product-modal input {
       background-color: #ffffff !important;
       color: #000000 !important;
@@ -268,7 +275,13 @@
     body.app-theme-light #edit-product-modal label,
     body.app-theme-light #confirm-delete-modal p,
     body.app-theme-light #confirm-delete-modal span,
-    body.app-theme-light #confirm-delete-modal h3 {
+    body.app-theme-light #confirm-delete-modal h3,
+    body.app-theme-light #cashflow-detail-modal p,
+    body.app-theme-light #cashflow-detail-modal span,
+    body.app-theme-light #cashflow-detail-modal h3,
+    body.app-theme-light #confirm-cashflow-delete-modal p,
+    body.app-theme-light #confirm-cashflow-delete-modal span,
+    body.app-theme-light #confirm-cashflow-delete-modal h3 {
       color: #000000 !important;
     }
 
@@ -391,7 +404,9 @@
     /* Modales en modo oscuro (todo negro puro + texto blanco) */
     body.app-theme-dark #edit-user-perms-modal > div,
     body.app-theme-dark #edit-product-modal > div,
-    body.app-theme-dark #confirm-delete-modal > div {
+    body.app-theme-dark #confirm-delete-modal > div,
+    body.app-theme-dark #cashflow-detail-modal > div,
+    body.app-theme-dark #confirm-cashflow-delete-modal > div {
       background-color: #000000 !important;
       color: #ffffff !important;
       border-color: #27272a !important;
@@ -400,11 +415,16 @@
     body.app-theme-dark #edit-product-modal .bg-zinc-950:not(button),
     body.app-theme-dark #edit-product-modal .bg-zinc-950\/70:not(button),
     body.app-theme-dark #confirm-delete-modal .bg-zinc-950:not(button),
+    body.app-theme-dark #cashflow-detail-modal .bg-zinc-950:not(button),
+    body.app-theme-dark #confirm-cashflow-delete-modal .bg-zinc-950:not(button),
     body.app-theme-dark #edit-user-perms-modal .bg-zinc-900:not(button),
     body.app-theme-dark #edit-product-modal .bg-zinc-900:not(button),
+    body.app-theme-dark #cashflow-detail-modal .bg-zinc-900:not(button),
     body.app-theme-dark #edit-user-perms-modal .bg-zinc-800:not(button),
     body.app-theme-dark #edit-product-modal .bg-zinc-800:not(button),
     body.app-theme-dark #confirm-delete-modal .bg-zinc-800:not(button),
+    body.app-theme-dark #cashflow-detail-modal .bg-zinc-800:not(button),
+    body.app-theme-dark #confirm-cashflow-delete-modal .bg-zinc-800:not(button),
     body.app-theme-dark #edit-product-modal input {
       background-color: #000000 !important;
       color: #ffffff !important;
@@ -419,7 +439,13 @@
     body.app-theme-dark #edit-product-modal label,
     body.app-theme-dark #confirm-delete-modal p,
     body.app-theme-dark #confirm-delete-modal span,
-    body.app-theme-dark #confirm-delete-modal h3 {
+    body.app-theme-dark #confirm-delete-modal h3,
+    body.app-theme-dark #cashflow-detail-modal p,
+    body.app-theme-dark #cashflow-detail-modal span,
+    body.app-theme-dark #cashflow-detail-modal h3,
+    body.app-theme-dark #confirm-cashflow-delete-modal p,
+    body.app-theme-dark #confirm-cashflow-delete-modal span,
+    body.app-theme-dark #confirm-cashflow-delete-modal h3 {
       color: #ffffff !important;
     }
 
@@ -432,6 +458,8 @@
     body.app-theme-light #edit-user-perms-modal button,
     body.app-theme-light #edit-product-modal button,
     body.app-theme-light #confirm-delete-modal button,
+    body.app-theme-light #cashflow-detail-modal button,
+    body.app-theme-light #confirm-cashflow-delete-modal button,
     body.app-theme-light #receipt-modal .no-print button,
     body.app-theme-light #kardex-modal .no-print button {
       background: #38bdf8 !important;
@@ -445,6 +473,8 @@
     body.app-theme-light #edit-user-perms-modal button:hover:not(:disabled),
     body.app-theme-light #edit-product-modal button:hover:not(:disabled),
     body.app-theme-light #confirm-delete-modal button:hover:not(:disabled),
+    body.app-theme-light #cashflow-detail-modal button:hover:not(:disabled),
+    body.app-theme-light #confirm-cashflow-delete-modal button:hover:not(:disabled),
     body.app-theme-light #receipt-modal .no-print button:hover:not(:disabled),
     body.app-theme-light #kardex-modal .no-print button:hover:not(:disabled) {
       background: #0ea5e9 !important;
@@ -465,6 +495,12 @@
     body.app-theme-light #confirm-delete-modal button,
     body.app-theme-light #confirm-delete-modal button span,
     body.app-theme-light #confirm-delete-modal button i,
+    body.app-theme-light #cashflow-detail-modal button,
+    body.app-theme-light #cashflow-detail-modal button span,
+    body.app-theme-light #cashflow-detail-modal button i,
+    body.app-theme-light #confirm-cashflow-delete-modal button,
+    body.app-theme-light #confirm-cashflow-delete-modal button span,
+    body.app-theme-light #confirm-cashflow-delete-modal button i,
     body.app-theme-light #receipt-modal .no-print button,
     body.app-theme-light #receipt-modal .no-print button span,
     body.app-theme-light #receipt-modal .no-print button i,
@@ -479,6 +515,8 @@
     body.app-theme-dark #edit-user-perms-modal button,
     body.app-theme-dark #edit-product-modal button,
     body.app-theme-dark #confirm-delete-modal button,
+    body.app-theme-dark #cashflow-detail-modal button,
+    body.app-theme-dark #confirm-cashflow-delete-modal button,
     body.app-theme-dark #receipt-modal .no-print button,
     body.app-theme-dark #kardex-modal .no-print button {
       background: #0ea5e9 !important;
@@ -492,6 +530,8 @@
     body.app-theme-dark #edit-user-perms-modal button:hover:not(:disabled),
     body.app-theme-dark #edit-product-modal button:hover:not(:disabled),
     body.app-theme-dark #confirm-delete-modal button:hover:not(:disabled),
+    body.app-theme-dark #cashflow-detail-modal button:hover:not(:disabled),
+    body.app-theme-dark #confirm-cashflow-delete-modal button:hover:not(:disabled),
     body.app-theme-dark #receipt-modal .no-print button:hover:not(:disabled),
     body.app-theme-dark #kardex-modal .no-print button:hover:not(:disabled) {
       background: #0284c7 !important;
@@ -512,6 +552,12 @@
     body.app-theme-dark #confirm-delete-modal button,
     body.app-theme-dark #confirm-delete-modal button span,
     body.app-theme-dark #confirm-delete-modal button i,
+    body.app-theme-dark #cashflow-detail-modal button,
+    body.app-theme-dark #cashflow-detail-modal button span,
+    body.app-theme-dark #cashflow-detail-modal button i,
+    body.app-theme-dark #confirm-cashflow-delete-modal button,
+    body.app-theme-dark #confirm-cashflow-delete-modal button span,
+    body.app-theme-dark #confirm-cashflow-delete-modal button i,
     body.app-theme-dark #receipt-modal .no-print button,
     body.app-theme-dark #receipt-modal .no-print button span,
     body.app-theme-dark #receipt-modal .no-print button i,
@@ -841,6 +887,104 @@
                 <i class="fa-solid fa-print text-sm"></i>
                 <span>Hoja de Kardex</span>
               </button>
+            </div>
+          </div>
+
+          <!-- CARGA RÁPIDA DE COMPRA: RELLENAR INVENTARIO (ANY PRODUCT / LOW STOCK / OUT OF STOCK) -->
+          <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-950/70 text-rose-400 flex items-center justify-center text-base shrink-0">
+                  <i class="fa-solid fa-boxes-packing"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-extrabold text-white">Rellenar Inventario por Compra (Selección Múltiple)</h2>
+                  <p class="text-xs text-zinc-400">Selecciona productos agotados, con pocas piezas o cualquier artículo existente, define cuántas piezas compraste y súbelas de un solo tiro</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="quickSelectLowOrZeroStock()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold border border-zinc-700 bg-zinc-950 text-zinc-200 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-filter text-[11px]"></i>
+                  <span>Marcar agotados y bajos (&le;3)</span>
+                </button>
+                <button type="button" onclick="clearRestockSelection()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold border border-zinc-700 bg-zinc-950 text-zinc-300 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-rotate-left text-[11px]"></i>
+                  <span>Limpiar selección</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Buscador y lista de productos existentes -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <div class="relative flex-1">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400">
+                      <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </span>
+                    <input type="text" id="restock-search-input" oninput="renderRestockSelectorList()"
+                      placeholder="Buscar producto por nombre, serie o color (esté agotado o tenga pocas piezas)..."
+                      class="w-full pl-9 pr-3 py-2 bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
+                  </div>
+                  <select id="restock-scope-filter" onchange="renderRestockSelectorList()"
+                    class="px-3 py-2 bg-zinc-950 border border-zinc-800 text-white rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <option value="all">Todos los productos</option>
+                    <option value="low_or_zero">Agotados y pocas piezas (&le;3)</option>
+                    <option value="out_of_stock">Solo agotados (0 und.)</option>
+                  </select>
+                </div>
+
+                <div id="restock-candidates-list" class="space-y-2 max-h-64 overflow-y-auto pr-1 bg-zinc-950/60 p-3 rounded-xl border border-zinc-800">
+                  <!-- Lista generada dinámicamente -->
+                </div>
+              </div>
+
+              <!-- Carrito de surtido seleccionado + opción de registrar en Caja y Flujo -->
+              <div class="lg:col-span-5 bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-300">Productos Seleccionados para Rellenar</span>
+                    <span id="restock-selected-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-200">0 ítems</span>
+                  </div>
+
+                  <div id="restock-cart-list" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                    <p class="text-xs text-zinc-400 py-4 text-center">Marca uno o más productos a la izquierda para indicar cuántas piezas compraste.</p>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-zinc-800 space-y-3">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-zinc-400 font-semibold">Total piezas a sumar:</span>
+                    <span id="restock-total-units" class="font-extrabold text-white">0 und.</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-zinc-400 font-semibold">Costo estimado de compra:</span>
+                    <span id="restock-total-cost" class="font-extrabold text-white">C$ 0.00</span>
+                  </div>
+
+                  <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5 space-y-2">
+                    <label class="flex items-center justify-between gap-2 cursor-pointer text-xs font-semibold text-zinc-200">
+                      <span>Registrar también salida en Caja y Flujo</span>
+                      <input type="checkbox" id="restock-log-cashflow" onchange="toggleRestockCashflowOptions()" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+                    </label>
+                    <div id="restock-cashflow-options" class="hidden grid-cols-2 gap-2 pt-1">
+                      <select id="restock-cf-method" class="px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-semibold">
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Transferencia">Cuenta / Transferencia</option>
+                      </select>
+                      <input type="date" id="restock-cf-date" class="px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs" />
+                    </div>
+                  </div>
+
+                  <button type="button" onclick="applyBulkRestock()"
+                    class="w-full py-3 px-4 font-extrabold rounded-xl transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Rellenar Inventario</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1884,6 +2028,50 @@
     </div>
   </div>
 
+  <!-- MODAL DE DETALLE DE MOVIMIENTO MANUAL EN CAJA Y FLUJO -->
+  <div id="cashflow-detail-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-zinc-900 text-zinc-100 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-zinc-800 fade-in">
+      <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Detalle del Movimiento</h3>
+          <p class="text-xs text-zinc-400">Registro manual de Caja y Flujo</p>
+        </div>
+        <button type="button" onclick="closeCashflowDetailModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+      <div id="cashflow-detail-body" class="p-6 space-y-3 text-xs">
+        <!-- Detalles generados dinámicamente -->
+      </div>
+      <div class="px-6 py-4 border-t border-zinc-800 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeCashflowDetailModal()" class="px-4 py-2 rounded-xl text-xs font-bold">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN PARA BORRAR MOVIMIENTO MANUAL DE CAJA -->
+  <div id="confirm-cashflow-delete-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-zinc-900 text-zinc-100 w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden border border-zinc-800 p-6 fade-in space-y-4">
+      <div class="w-11 h-11 rounded-xl bg-rose-950/70 text-rose-400 flex items-center justify-center text-lg">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <h3 class="text-base font-extrabold text-white">¿Deseas borrar este movimiento?</h3>
+        <p id="confirm-cashflow-delete-desc" class="text-xs text-zinc-400 mt-1">Se revertirá su efecto en el saldo de Caja y Flujo.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeConfirmCashflowDeleteModal()" class="px-4 py-2 rounded-xl text-xs font-bold">
+          No, cancelar
+        </button>
+        <button type="button" id="confirm-cashflow-delete-btn" class="px-4 py-2 rounded-xl text-xs font-bold">
+          Sí, borrar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DE CONFIRMACIÓN PARA ELIMINAR PRODUCTO -->
   <div id="confirm-delete-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-zinc-900 text-zinc-100 w-full max-w-sm rounded-2xl shadow-xl overflow-hidden border border-zinc-800 p-6 fade-in space-y-4">
@@ -2107,8 +2295,11 @@
       cashTransactions: []
     };
     let cart = [];
+    let restockCart = {}; // { [productId]: { qty: number, cost: number, colorQtys: { [colorName]: number } } }
     let openActionMenuId = null;
+    let openCashflowMenuId = null;
     let pendingDeleteId = null;
+    let pendingCashflowDeleteId = null;
     let inventoryStockFilter = 'all';
     let earningsFilterPreset = 'week';
 
@@ -2474,6 +2665,9 @@
       applyAppTheme(currentAppTheme, false);
       applyUserAccessControls();
 
+      initRestockDefaultDate();
+      renderRestockSelectorList();
+      renderRestockCart();
       renderInventoryTable();
       renderBillingProducts(document.getElementById('billing-product-search').value);
       renderCart();
@@ -2571,6 +2765,10 @@
           openActionMenuId = null;
           renderInventoryTable(document.getElementById('inventory-search').value);
         }
+        if (openCashflowMenuId && !e.target.closest('.cf-menu-wrapper')) {
+          openCashflowMenuId = null;
+          renderCashflowView();
+        }
       });
 
       document.getElementById('login-form').addEventListener('submit', async (e) => {
@@ -2660,6 +2858,7 @@
 
         saveAppData();
         renderInventoryTable(document.getElementById('inventory-search').value);
+        renderRestockSelectorList();
         renderBillingProducts(document.getElementById('billing-product-search').value);
         renderEarningsReport();
         e.target.reset();
@@ -2713,10 +2912,17 @@
         saveAppData();
         closeEditProductModal();
         renderInventoryTable(document.getElementById('inventory-search').value);
+        renderRestockSelectorList();
+        renderRestockCart();
         renderBillingProducts(document.getElementById('billing-product-search').value);
         renderEarningsReport();
         showToast(mode === 'stock' ? 'Unidades actualizadas.' : 'Producto actualizado.', 'success');
       });
+
+      const cfDelBtn = document.getElementById('confirm-cashflow-delete-btn');
+      if (cfDelBtn) {
+        cfDelBtn.addEventListener('click', confirmDeleteCashTransaction);
+      }
 
       document.getElementById('confirm-delete-btn').addEventListener('click', () => {
         if (!currentUser?.permissions?.inventory || !pendingDeleteId) return;
@@ -2726,8 +2932,11 @@
 
         appData.inventory = appData.inventory.filter(p => p.id !== id);
         cart = cart.filter(c => c.id !== id);
+        delete restockCart[id];
         saveAppData();
         renderInventoryTable(document.getElementById('inventory-search').value);
+        renderRestockSelectorList();
+        renderRestockCart();
         renderBillingProducts(document.getElementById('billing-product-search').value);
         renderCart();
         renderEarningsReport();
@@ -4121,13 +4330,405 @@
       }
     }
 
-    function deleteCashTransaction(id) {
-      if (!currentUser?.permissions?.cashflow) return;
+    function initRestockDefaultDate() {
+      const el = document.getElementById('restock-cf-date');
+      if (el && !el.value) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        el.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    function toggleRestockCashflowOptions() {
+      const chk = document.getElementById('restock-log-cashflow');
+      const opts = document.getElementById('restock-cashflow-options');
+      if (!chk || !opts) return;
+      opts.classList.toggle('hidden', !chk.checked);
+      opts.classList.toggle('grid', chk.checked);
+    }
+
+    function toggleRestockProduct(productId, checked) {
+      const prod = appData.inventory.find(p => p.id === productId);
+      if (!prod) return;
+
+      if (checked) {
+        const colorQtys = {};
+        if (Array.isArray(prod.colors) && prod.colors.length > 0) {
+          prod.colors.forEach((c, idx) => {
+            colorQtys[c.name] = idx === 0 ? 1 : 0;
+          });
+        }
+        const initialQty = Array.isArray(prod.colors) && prod.colors.length > 0
+          ? Object.values(colorQtys).reduce((s, v) => s + (Number(v) || 0), 0)
+          : 1;
+
+        restockCart[productId] = {
+          qty: Math.max(1, initialQty),
+          cost: Number(prod.cost) || 0,
+          colorQtys
+        };
+      } else {
+        delete restockCart[productId];
+      }
+
+      renderRestockSelectorList();
+      renderRestockCart();
+    }
+
+    function quickSelectLowOrZeroStock() {
+      const targets = appData.inventory.filter(p => (Number(p.stock) || 0) <= 3);
+      if (targets.length === 0) {
+        showToast('No hay productos agotados ni con 3 o menos unidades.', 'info');
+        return;
+      }
+      targets.forEach(p => {
+        if (!restockCart[p.id]) {
+          const colorQtys = {};
+          if (Array.isArray(p.colors) && p.colors.length > 0) {
+            p.colors.forEach((c, idx) => { colorQtys[c.name] = idx === 0 ? 1 : 0; });
+          }
+          restockCart[p.id] = {
+            qty: 1,
+            cost: Number(p.cost) || 0,
+            colorQtys
+          };
+        }
+      });
+      renderRestockSelectorList();
+      renderRestockCart();
+      showToast(`${targets.length} producto(s) agotados o bajos seleccionados.`, 'info');
+    }
+
+    function clearRestockSelection() {
+      restockCart = {};
+      renderRestockSelectorList();
+      renderRestockCart();
+    }
+
+    function updateRestockItemQty(productId, rawVal) {
+      const entry = restockCart[productId];
+      if (!entry) return;
+      const val = Math.max(1, parseInt(rawVal, 10) || 1);
+      entry.qty = val;
+      renderRestockCart();
+    }
+
+    function updateRestockItemCost(productId, rawVal) {
+      const entry = restockCart[productId];
+      if (!entry) return;
+      const costVal = parseFloat(rawVal);
+      entry.cost = (!isNaN(costVal) && costVal >= 0) ? costVal : 0;
+      renderRestockCart();
+    }
+
+    function updateRestockColorQty(productId, colorName, rawVal) {
+      const prod = appData.inventory.find(p => p.id === productId);
+      const entry = restockCart[productId];
+      if (!prod || !entry) return;
+
+      const cQty = Math.max(0, parseInt(rawVal, 10) || 0);
+      if (!entry.colorQtys) entry.colorQtys = {};
+      entry.colorQtys[colorName] = cQty;
+
+      const sumColors = Object.values(entry.colorQtys).reduce((s, v) => s + (Number(v) || 0), 0);
+      if (sumColors > 0) {
+        entry.qty = sumColors;
+      }
+      renderRestockCart();
+    }
+
+    function renderRestockSelectorList() {
+      const container = document.getElementById('restock-candidates-list');
+      if (!container) return;
+
+      const query = (document.getElementById('restock-search-input')?.value || '').toLowerCase().trim();
+      const scope = document.getElementById('restock-scope-filter')?.value || 'all';
+
+      const list = appData.inventory.filter(item => {
+        const st = Number(item.stock) || 0;
+        if (scope === 'out_of_stock' && st > 0) return false;
+        if (scope === 'low_or_zero' && st > 3) return false;
+
+        if (!query) return true;
+        const mName = item.name.toLowerCase().includes(query);
+        const mSerial = item.serial && item.serial.toLowerCase().includes(query);
+        const mColor = Array.isArray(item.colors) && item.colors.some(c => c.name.toLowerCase().includes(query));
+        return mName || mSerial || mColor;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">No hay productos que coincidan con el filtro.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const isChecked = Boolean(restockCart[item.id]);
+        const st = Number(item.stock) || 0;
+        const statusLabel = st === 0
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/50">Agotado (0)</span>`
+          : st <= 3
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/50">Pocas (${st} und.)</span>`
+            : `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 border border-zinc-700">${st} und.</span>`;
+
+        return `
+          <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl border cursor-pointer transition ${
+            isChecked ? 'bg-zinc-900 border-zinc-500' : 'bg-zinc-950/80 border-zinc-800 hover:border-zinc-700'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRestockProduct('${item.id}', this.checked)"
+                class="w-4 h-4 accent-rose-600 rounded cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${escapeHTML(item.name)}</p>
+                <p class="font-mono text-[10px] text-zinc-400">${escapeHTML(item.serial || 'S/N')} · Costo ref: ${formatCurrency(item.cost || 0)}</p>
+              </div>
+            </div>
+            <div class="shrink-0">${statusLabel}</div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderRestockCart() {
+      const listEl = document.getElementById('restock-cart-list');
+      const countEl = document.getElementById('restock-selected-count');
+      const unitsEl = document.getElementById('restock-total-units');
+      const costEl = document.getElementById('restock-total-cost');
+      if (!listEl) return;
+
+      const ids = Object.keys(restockCart).filter(id => appData.inventory.some(p => p.id === id));
+      if (countEl) countEl.textContent = `${ids.length} ${ids.length === 1 ? 'ítem' : 'ítems'}`;
+
+      if (ids.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-zinc-400 py-4 text-center">Marca uno o más productos a la izquierda para indicar cuántas piezas compraste.</p>`;
+        if (unitsEl) unitsEl.textContent = '0 und.';
+        if (costEl) costEl.textContent = formatCurrency(0);
+        return;
+      }
+
+      let totalUnits = 0;
+      let totalCost = 0;
+
+      listEl.innerHTML = ids.map(id => {
+        const prod = appData.inventory.find(p => p.id === id);
+        const entry = restockCart[id];
+        const qty = Math.max(1, parseInt(entry.qty, 10) || 1);
+        const unitCost = Math.max(0, Number(entry.cost) || 0);
+        totalUnits += qty;
+        totalCost += qty * unitCost;
+
+        const hasColors = Array.isArray(prod.colors) && prod.colors.length > 0;
+        const colorInputsHtml = hasColors
+          ? `<div class="mt-2 pt-2 border-t border-zinc-800 flex flex-wrap gap-1.5">${
+              prod.colors.map(c => {
+                const cVal = entry.colorQtys && entry.colorQtys[c.name] !== undefined ? entry.colorQtys[c.name] : 0;
+                return `
+                  <label class="inline-flex items-center gap-1 bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-[10px] text-zinc-300">
+                    <span>${escapeHTML(c.name)}:</span>
+                    <input type="number" min="0" step="1" value="${cVal}"
+                      onchange="updateRestockColorQty('${prod.id}', '${escapeHTML(c.name)}', this.value)"
+                      class="w-12 bg-zinc-900 border border-zinc-700 text-white rounded px-1 py-0.5 text-center text-[10px] font-bold" />
+                  </label>
+                `;
+              }).join('')
+            }</div>`
+          : '';
+
+        return `
+          <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${escapeHTML(prod.name)}</p>
+                <p class="text-[10px] text-zinc-400">Actual: ${prod.stock} und. &rarr; Nuevo: <strong class="text-white">${(Number(prod.stock) || 0) + qty} und.</strong></p>
+              </div>
+              <button type="button" onclick="toggleRestockProduct('${prod.id}', false)" class="text-zinc-400 hover:text-rose-400 px-1.5 py-1 text-xs">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div>
+                <span class="text-[10px] text-zinc-400 block">Piezas compradas</span>
+                <input type="number" min="1" step="1" value="${qty}"
+                  onchange="updateRestockItemQty('${prod.id}', this.value)"
+                  class="w-full px-2 py-1 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
+              </div>
+              <div>
+                <span class="text-[10px] text-zinc-400 block">Costo unit. (C$)</span>
+                <input type="number" min="0" step="0.01" value="${unitCost.toFixed(2)}"
+                  onchange="updateRestockItemCost('${prod.id}', this.value)"
+                  class="w-full px-2 py-1 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
+              </div>
+            </div>
+            ${colorInputsHtml}
+          </div>
+        `;
+      }).join('');
+
+      if (unitsEl) unitsEl.textContent = `${totalUnits} und.`;
+      if (costEl) costEl.textContent = formatCurrency(totalCost);
+    }
+
+    function applyBulkRestock() {
+      if (!currentUser?.permissions?.inventory) return;
+      const ids = Object.keys(restockCart).filter(id => appData.inventory.some(p => p.id === id));
+      if (ids.length === 0) {
+        showToast('Selecciona al menos un producto para rellenar el inventario.', 'error');
+        return;
+      }
+
+      let addedUnitsTotal = 0;
+      let totalPurchaseCost = 0;
+      const summaryNames = [];
+
+      ids.forEach(id => {
+        const prod = appData.inventory.find(p => p.id === id);
+        const entry = restockCart[id];
+        if (!prod || !entry) return;
+
+        const addQty = Math.max(1, parseInt(entry.qty, 10) || 1);
+        const unitCost = Math.max(0, Number(entry.cost) || 0);
+
+        prod.stock = (Number(prod.stock) || 0) + addQty;
+        if (unitCost > 0) {
+          prod.cost = unitCost;
+        }
+
+        if (Array.isArray(prod.colors) && prod.colors.length > 0 && entry.colorQtys) {
+          prod.colors.forEach(c => {
+            const addC = Math.max(0, parseInt(entry.colorQtys[c.name], 10) || 0);
+            c.qty = (Number(c.qty) || 0) + addC;
+          });
+        }
+
+        addedUnitsTotal += addQty;
+        totalPurchaseCost += addQty * unitCost;
+        summaryNames.push(`${prod.name} (+${addQty})`);
+      });
+
+      const logCashflow = document.getElementById('restock-log-cashflow')?.checked;
+      if (logCashflow && totalPurchaseCost > 0 && currentUser?.permissions?.cashflow) {
+        const cfMethod = document.getElementById('restock-cf-method')?.value || 'Efectivo';
+        const cfDateInput = document.getElementById('restock-cf-date')?.value;
+        const dateObj = cfDateInput ? new Date(`${cfDateInput}T12:00:00`) : new Date();
+        const isoDate = dateObj.toISOString();
+        const displayDate = dateObj.toLocaleDateString('es-NI', {
+          day: '2-digit', month: '2-digit', year: 'numeric'
+        });
+
+        appData.cashTransactions.unshift({
+          id: Date.now().toString(),
+          type: 'inventory_purchase',
+          method: cfMethod,
+          amount: totalPurchaseCost,
+          date: displayDate,
+          isoDate,
+          note: `Surtido inventario: ${summaryNames.slice(0, 3).join(', ')}${summaryNames.length > 3 ? '...' : ''}`,
+          user: currentUser.username
+        });
+      }
+
+      restockCart = {};
+      saveAppData();
+      renderRestockSelectorList();
+      renderRestockCart();
+      renderInventoryTable(document.getElementById('inventory-search').value);
+      renderBillingProducts(document.getElementById('billing-product-search').value);
+      renderEarningsReport();
+      renderCashflowView();
+
+      showToast(`Inventario rellenado: +${addedUnitsTotal} unidades en ${ids.length} producto(s).`, 'success');
+    }
+
+    function toggleCashflowMenu(id, event) {
+      if (event) event.stopPropagation();
+      openCashflowMenuId = (openCashflowMenuId === id) ? null : id;
+      renderCashflowView();
+    }
+
+    function openCashflowDetailModal(id) {
+      openCashflowMenuId = null;
+      const tx = (appData.cashTransactions || []).find(t => t.id === id);
+      if (!tx) return;
+
+      const typeLabels = {
+        inventory_purchase: 'Compra / Surtido de Inventario (Salida)',
+        expense: 'Gasto Operativo / Envío / Comisión (Salida)',
+        cash_in: 'Ingreso a Caja / Fondo de Vueltos (Entrada)'
+      };
+
+      const isPos = tx.type === 'cash_in';
+      const bodyEl = document.getElementById('cashflow-detail-body');
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between">
+            <span class="text-zinc-400 font-semibold">Monto</span>
+            <span class="text-base font-extrabold ${isPos ? 'text-emerald-400' : 'text-rose-400'}">${isPos ? '+' : '-'}${formatCurrency(tx.amount)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <span class="text-[10px] uppercase font-bold text-zinc-400 block">Fecha</span>
+              <span class="font-bold text-white">${escapeHTML(tx.date || '-')}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+              <span class="text-[10px] uppercase font-bold text-zinc-400 block">Medio</span>
+              <span class="font-bold text-white">${escapeHTML(tx.method || 'Efectivo')}</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <span class="text-[10px] uppercase font-bold text-zinc-400 block">Tipo de Movimiento</span>
+            <span class="font-bold text-white">${escapeHTML(typeLabels[tx.type] || tx.type)}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <span class="text-[10px] uppercase font-bold text-zinc-400 block">Descripción / Nota</span>
+            <span class="font-semibold text-white">${escapeHTML(tx.note || 'Sin nota')}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <span class="text-[10px] uppercase font-bold text-zinc-400 block">Registrado por</span>
+            <span class="font-semibold text-zinc-200">${escapeHTML(tx.user || currentUser?.username || 'Usuario')}</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('cashflow-detail-modal').classList.remove('hidden');
+      renderCashflowView();
+    }
+
+    function closeCashflowDetailModal() {
+      document.getElementById('cashflow-detail-modal').classList.add('hidden');
+    }
+
+    function requestDeleteCashflow(id) {
+      openCashflowMenuId = null;
+      const tx = (appData.cashTransactions || []).find(t => t.id === id);
+      if (!tx) return;
+
+      pendingCashflowDeleteId = id;
+      const isPos = tx.type === 'cash_in';
+      const descEl = document.getElementById('confirm-cashflow-delete-desc');
+      if (descEl) {
+        descEl.textContent = `Vas a borrar "${tx.note || 'Movimiento'}" por ${isPos ? '+' : '-'}${formatCurrency(tx.amount)} (${tx.method}). Esto revertirá su impacto en tu caja.`;
+      }
+      document.getElementById('confirm-cashflow-delete-modal').classList.remove('hidden');
+      renderCashflowView();
+    }
+
+    function closeConfirmCashflowDeleteModal() {
+      pendingCashflowDeleteId = null;
+      document.getElementById('confirm-cashflow-delete-modal').classList.add('hidden');
+    }
+
+    function confirmDeleteCashTransaction() {
+      if (!currentUser?.permissions?.cashflow || !pendingCashflowDeleteId) return;
+      const id = pendingCashflowDeleteId;
+      pendingCashflowDeleteId = null;
+      closeConfirmCashflowDeleteModal();
+
       appData.cashTransactions = (appData.cashTransactions || []).filter(tx => tx.id !== id);
       saveAppData();
       renderCashflowView();
       renderEarningsReport();
-      showToast('Movimiento eliminado de Caja y Flujo.', 'info');
+      showToast('Movimiento borrado de Caja y Flujo.', 'info');
     }
 
     function renderCashflowView() {
@@ -4270,9 +4871,28 @@
           <td class="py-3 px-4 text-right">
             ${m.isReceipt
               ? `<span class="text-[11px] text-zinc-500">Auto</span>`
-              : `<button type="button" onclick="deleteCashTransaction('${escapeHTML(m.id)}')" class="px-2 py-1 bg-rose-950/70 hover:bg-rose-600 text-rose-300 hover:text-white rounded-lg text-[11px] font-semibold transition" title="Eliminar movimiento">
-                   <i class="fa-solid fa-trash"></i>
-                 </button>`
+              : `<div class="relative inline-block text-left cf-menu-wrapper">
+                   <button type="button" onclick="toggleCashflowMenu('${escapeHTML(m.id)}', event)"
+                     class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-zinc-700 bg-zinc-950 text-zinc-200 text-[11px] font-bold transition">
+                     <span>Más opciones</span>
+                     <i class="fa-solid fa-chevron-${openCashflowMenuId === m.id ? 'up' : 'down'} text-[10px]"></i>
+                   </button>
+                   ${openCashflowMenuId === m.id ? `
+                     <div onclick="event.stopPropagation()" class="absolute right-0 mt-1.5 w-48 bg-zinc-900 rounded-xl shadow-2xl border border-zinc-700 py-1.5 z-30 text-left fade-in">
+                       <button type="button" onclick="openCashflowDetailModal('${escapeHTML(m.id)}')"
+                         class="w-full px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 flex items-center gap-2.5">
+                         <i class="fa-solid fa-eye text-zinc-400 w-3.5"></i>
+                         <span>Ver detalladamente</span>
+                       </button>
+                       <div class="my-1 border-t border-zinc-800"></div>
+                       <button type="button" onclick="requestDeleteCashflow('${escapeHTML(m.id)}')"
+                         class="w-full px-3.5 py-2 text-xs font-bold text-rose-400 hover:bg-zinc-800 flex items-center gap-2.5">
+                         <i class="fa-solid fa-trash text-rose-400 w-3.5"></i>
+                         <span>Borrar</span>
+                       </button>
+                     </div>
+                   ` : ''}
+                 </div>`
             }
           </td>
         `;
