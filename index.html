@@ -271,30 +271,6 @@
     body.app-theme-light #confirm-delete-modal h3 {
       color: #000000 !important;
     }
-    body.app-theme-light #edit-receipt-modal > div {
-      background-color: #ffffff !important;
-      color: #000000 !important;
-      border-color: #d4d4d8 !important;
-    }
-    body.app-theme-light #edit-receipt-modal .bg-zinc-950:not(button),
-    body.app-theme-light #edit-receipt-modal .bg-zinc-950\/70:not(button),
-    body.app-theme-light #edit-receipt-modal .bg-zinc-900:not(button),
-    body.app-theme-light #edit-receipt-modal .bg-zinc-800:not(button),
-    body.app-theme-light #edit-receipt-modal input,
-    body.app-theme-light #edit-receipt-modal select {
-      background-color: #ffffff !important;
-      color: #000000 !important;
-      border-color: #d4d4d8 !important;
-    }
-    body.app-theme-light #edit-receipt-modal p,
-    body.app-theme-light #edit-receipt-modal span,
-    body.app-theme-light #edit-receipt-modal h3,
-    body.app-theme-light #edit-receipt-modal h4,
-    body.app-theme-light #edit-receipt-modal label,
-    body.app-theme-light #edit-receipt-modal th,
-    body.app-theme-light #edit-receipt-modal td {
-      color: #000000 !important;
-    }
 
 
     /* =========================================================================
@@ -446,30 +422,6 @@
     body.app-theme-dark #confirm-delete-modal h3 {
       color: #ffffff !important;
     }
-    body.app-theme-dark #edit-receipt-modal > div {
-      background-color: #000000 !important;
-      color: #ffffff !important;
-      border-color: #27272a !important;
-    }
-    body.app-theme-dark #edit-receipt-modal .bg-zinc-950:not(button),
-    body.app-theme-dark #edit-receipt-modal .bg-zinc-950\/70:not(button),
-    body.app-theme-dark #edit-receipt-modal .bg-zinc-900:not(button),
-    body.app-theme-dark #edit-receipt-modal .bg-zinc-800:not(button),
-    body.app-theme-dark #edit-receipt-modal input,
-    body.app-theme-dark #edit-receipt-modal select {
-      background-color: #000000 !important;
-      color: #ffffff !important;
-      border-color: #27272a !important;
-    }
-    body.app-theme-dark #edit-receipt-modal p,
-    body.app-theme-dark #edit-receipt-modal span,
-    body.app-theme-dark #edit-receipt-modal h3,
-    body.app-theme-dark #edit-receipt-modal h4,
-    body.app-theme-dark #edit-receipt-modal label,
-    body.app-theme-dark #edit-receipt-modal th,
-    body.app-theme-dark #edit-receipt-modal td {
-      color: #ffffff !important;
-    }
 
 
     /* =========================================================================
@@ -480,7 +432,6 @@
     body.app-theme-light #edit-user-perms-modal button,
     body.app-theme-light #edit-product-modal button,
     body.app-theme-light #confirm-delete-modal button,
-    body.app-theme-light #edit-receipt-modal button,
     body.app-theme-light #receipt-modal .no-print button,
     body.app-theme-light #kardex-modal .no-print button {
       background: #38bdf8 !important;
@@ -528,7 +479,6 @@
     body.app-theme-dark #edit-user-perms-modal button,
     body.app-theme-dark #edit-product-modal button,
     body.app-theme-dark #confirm-delete-modal button,
-    body.app-theme-dark #edit-receipt-modal button,
     body.app-theme-dark #receipt-modal .no-print button,
     body.app-theme-dark #kardex-modal .no-print button {
       background: #0ea5e9 !important;
@@ -816,6 +766,14 @@
               </span>
             </button>
 
+            <button type="button" id="tab-btn-cashflow" onclick="switchTab('cashflow')"
+              class="nav-item perm-cashflow w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-left text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">
+              <span class="flex items-center gap-3">
+                <i class="fa-solid fa-cash-register w-4 text-center"></i>
+                <span>Caja y Flujo</span>
+              </span>
+            </button>
+
             <button type="button" id="tab-btn-users" onclick="switchTab('users')"
               class="nav-item owner-only w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-left text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">
               <span class="flex items-center gap-3">
@@ -955,17 +913,41 @@
             <!-- Tabla de Inventario Actual con Selector Desplegable de Acciones -->
             <div class="lg:col-span-8">
               <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
-                <div class="p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <h2 class="text-base font-extrabold text-white">Inventario Disponible</h2>
-                    <p class="text-xs text-zinc-400">Toca el selector de acciones en cada producto para administrar sin borrar por accidente</p>
+                <div class="p-6 border-b border-zinc-800 flex flex-col gap-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <h2 class="text-base font-extrabold text-white">Inventario Disponible</h2>
+                      <p class="text-xs text-zinc-400">Filtra rápidamente entre productos en existencia o agotados (en 0) para armar tu lista de compras</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                      <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                      </span>
+                      <input type="text" id="inventory-search" placeholder="Buscar por nombre, serie o color..."
+                        class="w-full pl-9 pr-3 py-2 bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 transition" />
+                    </div>
                   </div>
-                  <div class="relative w-full sm:w-72">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400">
-                      <i class="fa-solid fa-magnifying-glass text-xs"></i>
-                    </span>
-                    <input type="text" id="inventory-search" placeholder="Buscar por nombre, serie o color..."
-                      class="w-full pl-9 pr-3 py-2 bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 transition" />
+
+                  <!-- Filtro rápido: Todos / En Existencia / Agotados (0 und.) -->
+                  <div class="flex flex-wrap items-center gap-2 bg-zinc-950/70 p-3 rounded-xl border border-zinc-800">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mr-1">Mostrar:</span>
+                    <button type="button" id="inv-filter-all" onclick="setInventoryStockFilter('all')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                      <span>Todos</span>
+                      <span id="inv-count-all" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+                    </button>
+                    <button type="button" id="inv-filter-in_stock" onclick="setInventoryStockFilter('in_stock')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                      <i class="fa-solid fa-circle-check text-[11px]"></i>
+                      <span>En existencia</span>
+                      <span id="inv-count-in_stock" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+                    </button>
+                    <button type="button" id="inv-filter-out_of_stock" onclick="setInventoryStockFilter('out_of_stock')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                      <i class="fa-solid fa-circle-exclamation text-[11px]"></i>
+                      <span>Agotados (Lista de compra)</span>
+                      <span id="inv-count-out_of_stock" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+                    </button>
                   </div>
                 </div>
 
@@ -1282,23 +1264,53 @@
         <!-- PESTAÑA E2: GANANCIAS Y RECUPERACIÓN DE INVERSIÓN -->
         <div id="view-earnings" class="perm-earnings hidden fade-in space-y-6">
           <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-zinc-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-zinc-800">
               <div>
-                <h2 class="text-base font-extrabold text-white">Balance de Recuperación y Ganancias</h2>
-                <p class="text-xs text-zinc-400">Calculado automáticamente con cada recibo emitido según el precio de costo y venta</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-base font-extrabold text-white">Balance de Recuperación y Ganancias</h2>
+                  <span id="earnings-active-period-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">Mostrando: Esta semana</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-0.5">Filtra por semana o rango de fechas para cuadrar tu corte semanal y ver cuánto se reinvirtió</p>
               </div>
-              <span class="text-xs font-semibold bg-zinc-800 text-zinc-300 px-3 py-1.5 rounded-full">Solo visible para perfiles autorizados</span>
+              <button type="button" onclick="resetEarningsFilters()" class="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 self-start sm:self-auto">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Semana actual</span>
+              </button>
+            </div>
+
+            <!-- Pestañas rápidas por semana / período -->
+            <div class="flex flex-wrap items-center gap-2 bg-zinc-950/70 p-3 rounded-xl border border-zinc-800 mb-4">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mr-1">Corte:</span>
+              <button type="button" id="earn-preset-week" onclick="setEarningsPreset('week')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Esta semana</button>
+              <button type="button" id="earn-preset-last_week" onclick="setEarningsPreset('last_week')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Semana pasada</button>
+              <button type="button" id="earn-preset-two_weeks_ago" onclick="setEarningsPreset('two_weeks_ago')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Semana antepasada</button>
+              <button type="button" id="earn-preset-month" onclick="setEarningsPreset('month')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Este mes</button>
+              <button type="button" id="earn-preset-all" onclick="setEarningsPreset('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Todo acumulado</button>
+            </div>
+
+            <!-- Rango personalizado de fechas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-zinc-950/70 p-3.5 rounded-xl border border-zinc-800 mb-6">
+              <div>
+                <label for="earnings-date-from" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Desde (Fecha)</label>
+                <input type="date" id="earnings-date-from" onchange="onCustomEarningsDateChange()"
+                  class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              </div>
+              <div>
+                <label for="earnings-date-to" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Hasta (Fecha)</label>
+                <input type="date" id="earnings-date-to" onchange="onCustomEarningsDateChange()"
+                  class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              </div>
             </div>
 
             <!-- Dos Secciones Principales: Dinero Recuperado (Costo) y Ganancia Neta -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div class="p-5 rounded-2xl border border-amber-800/40 bg-zinc-950/80">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">1. Dinero Recuperado de Inventario (Costo)</span>
                   <i class="fa-solid fa-rotate-left text-amber-400 text-sm"></i>
                 </div>
                 <p id="earnings-recovered-total" class="text-2xl sm:text-3xl font-extrabold text-white">C$ 0.00</p>
-                <p class="text-xs text-zinc-400 mt-1.5">Capital de compra que ha regresado en efectivo/venta por los artículos entregados</p>
+                <p class="text-xs text-zinc-400 mt-1.5">Capital de compra recuperado en el período seleccionado</p>
               </div>
 
               <div class="p-5 rounded-2xl border border-emerald-800/40 bg-zinc-950/80">
@@ -1308,6 +1320,25 @@
                 </div>
                 <p id="earnings-net-profit-total" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">C$ 0.00</p>
                 <p id="earnings-gross-sales-sub" class="text-xs text-zinc-400 mt-1.5">Total vendido bruto: C$ 0.00</p>
+              </div>
+            </div>
+
+            <!-- Balance de Reinversión en Compras del Período (Cubre primero recuperación y luego ganancia) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 bg-zinc-950/70 p-4 rounded-2xl border border-zinc-800">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Compras de Inventario (Período)</p>
+                <p id="earnings-period-purchases" class="text-lg font-extrabold text-white mt-0.5">C$ 0.00</p>
+                <p class="text-[11px] text-zinc-500">Registradas en Caja y Flujo</p>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Recuperación Pendiente</p>
+                <p id="earnings-pending-recovery" class="text-lg font-extrabold text-amber-300 mt-0.5">C$ 0.00</p>
+                <p class="text-[11px] text-zinc-500">Costo aún sin recomprar</p>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Ganancia Libre Tras Reinversión</p>
+                <p id="earnings-remaining-profit" class="text-lg font-extrabold text-emerald-400 mt-0.5">C$ 0.00</p>
+                <p class="text-[11px] text-zinc-500">Después de cubrir reposición</p>
               </div>
             </div>
 
@@ -1350,6 +1381,141 @@
 
             <div id="earnings-empty-state" class="hidden p-8 text-center text-zinc-400 text-xs">
               Aún no hay recibos emitidos para calcular recuperación y ganancia.
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA F: CAJA Y FLUJO (EFECTIVO VS CUENTA Y COMPRAS DE INVENTARIO) -->
+        <div id="view-cashflow" class="perm-cashflow hidden fade-in space-y-6">
+          <!-- Tarjetas Principales de Saldo en Caja -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-zinc-900 p-5 rounded-2xl border border-zinc-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Efectivo en Mano</span>
+                <i class="fa-solid fa-money-bill-wave text-emerald-400 text-sm"></i>
+              </div>
+              <p id="cashflow-cash-balance" class="text-2xl sm:text-3xl font-extrabold text-white">C$ 0.00</p>
+              <p id="cashflow-cash-sub" class="text-xs text-zinc-400 mt-1">Entradas efectivo menos salidas en efectivo</p>
+            </div>
+
+            <div class="bg-zinc-900 p-5 rounded-2xl border border-zinc-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Dinero en Cuenta</span>
+                <i class="fa-solid fa-building-columns text-sky-400 text-sm"></i>
+              </div>
+              <p id="cashflow-bank-balance" class="text-2xl sm:text-3xl font-extrabold text-white">C$ 0.00</p>
+              <p id="cashflow-bank-sub" class="text-xs text-zinc-400 mt-1">Transferencias recibidas menos salidas de cuenta</p>
+            </div>
+
+            <div class="bg-zinc-900 p-5 rounded-2xl border border-zinc-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400">Total Disponible (Caja + Cuenta)</span>
+                <i class="fa-solid fa-wallet text-rose-400 text-sm"></i>
+              </div>
+              <p id="cashflow-total-balance" class="text-2xl sm:text-3xl font-extrabold text-white">C$ 0.00</p>
+              <p id="cashflow-purchases-summary" class="text-xs text-zinc-400 mt-1">Total invertido en compras: C$ 0.00</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Formulario para Registrar Compra de Inventario o Movimiento Manual de Caja -->
+            <div class="lg:col-span-5">
+              <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-6 space-y-5">
+                <div class="flex items-center gap-2.5 pb-4 border-b border-zinc-800">
+                  <div class="w-8 h-8 rounded-lg bg-rose-950/70 text-rose-400 flex items-center justify-center">
+                    <i class="fa-solid fa-cart-plus text-xs"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-extrabold text-white">Registrar Movimiento / Compra</h2>
+                    <p class="text-xs text-zinc-400">Registra lo que gastaste al surtir inventario o ajustes de caja/vueltos</p>
+                  </div>
+                </div>
+
+                <form id="cashflow-entry-form" class="space-y-4">
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Tipo de Movimiento *</label>
+                    <select id="cf-type"
+                      class="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-800 text-white rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                      <option value="inventory_purchase">Compra / Surtido de Inventario (Salida)</option>
+                      <option value="expense">Gasto Operativo / Envío / Comisión (Salida)</option>
+                      <option value="cash_in">Ingreso a Caja / Fondo de Vueltos (Entrada)</option>
+                    </select>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Medio *</label>
+                      <select id="cf-method"
+                        class="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-800 text-white rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Transferencia">Cuenta / Transferencia</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Monto (C$) *</label>
+                      <input type="number" id="cf-amount" required min="0.01" step="0.01" placeholder="0.00"
+                        class="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Fecha del Movimiento *</label>
+                    <input type="date" id="cf-date" required
+                      class="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-800 text-white rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Descripción / Nota *</label>
+                    <input type="text" id="cf-note" required placeholder="Ej. Surtido sábado repuestos varios"
+                      class="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+                  </div>
+
+                  <button type="submit" class="theme-action-btn w-full py-3 px-4 bg-white hover:bg-rose-600 text-zinc-950 hover:text-white font-bold rounded-xl transition flex items-center justify-center gap-2 text-sm border border-zinc-300">
+                    <i class="fa-solid fa-floppy-disk text-xs"></i>
+                    <span>Guardar en Caja y Flujo</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Historial Sincronizado de Entradas (Recibos) y Salidas (Compras / Gastos) -->
+            <div class="lg:col-span-7">
+              <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
+                <div class="p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 class="text-base font-extrabold text-white">Movimientos de Caja y Flujo</h2>
+                    <p class="text-xs text-zinc-400">Sincronizado automáticamente con las ventas emitidas y las compras registradas</p>
+                  </div>
+                  <select id="cf-filter-period" onchange="renderCashflowView()"
+                    class="px-3 py-1.5 bg-zinc-950 border border-zinc-700 rounded-lg text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <option value="all" selected>Todo el historial</option>
+                    <option value="week">Esta semana</option>
+                    <option value="last_week">Semana pasada</option>
+                    <option value="month">Este mes</option>
+                  </select>
+                </div>
+
+                <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-zinc-950/70 border-b border-zinc-800 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                        <th class="py-3 px-4">Fecha</th>
+                        <th class="py-3 px-4">Concepto</th>
+                        <th class="py-3 px-4">Medio</th>
+                        <th class="py-3 px-4 text-right">Monto</th>
+                        <th class="py-3 px-4 text-right">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cashflow-table-body" class="divide-y divide-zinc-800/80 text-sm">
+                      <!-- Movimientos dinámicos -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div id="cashflow-empty-state" class="hidden p-10 text-center text-zinc-400 text-xs">
+                  Aún no hay movimientos registrados en caja. Las ventas que emitas aparecerán aquí automáticamente.
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1529,6 +1695,14 @@
                       <input type="checkbox" id="perm-check-earnings" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
                     </label>
 
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-zinc-900/90 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                      <span class="flex items-center gap-2.5 text-xs font-semibold text-zinc-200">
+                        <i class="fa-solid fa-cash-register text-rose-400 w-4 text-center"></i>
+                        <span>Acceso a Caja y Flujo</span>
+                      </span>
+                      <input type="checkbox" id="perm-check-cashflow" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+                    </label>
+
                     <p class="text-[11px] text-zinc-400 pt-1">
                       Si dejas todo desmarcado, el perfil queda como vendedor normal. La creación de perfiles es exclusiva de tu cuenta.
                     </p>
@@ -1627,6 +1801,14 @@
             <span>Acceso a Ganancias y Recuperación</span>
           </span>
           <input type="checkbox" id="modal-perm-earnings" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+        </label>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer">
+          <span class="text-xs font-semibold text-zinc-200 flex items-center gap-2">
+            <i class="fa-solid fa-cash-register text-rose-400 w-4 text-center"></i>
+            <span>Acceso a Caja y Flujo</span>
+          </span>
+          <input type="checkbox" id="modal-perm-cashflow" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
         </label>
 
         <div class="pt-3 flex items-center justify-end gap-2">
@@ -1793,10 +1975,6 @@
       </div>
 
       <div class="no-print bg-zinc-50 px-6 py-4 border-t border-zinc-200/80 flex flex-wrap items-center justify-end gap-3">
-        <button type="button" id="receipt-modal-edit-btn" onclick="openEditReceiptFromModal()" class="px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2">
-          <i class="fa-solid fa-pen-to-square"></i>
-          <span>Editar Recibo</span>
-        </button>
         <button type="button" onclick="printDocument('receipt')" class="px-4 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold rounded-xl transition flex items-center gap-2">
           <i class="fa-solid fa-print"></i>
           <span>Imprimir Recibo</span>
@@ -1805,146 +1983,6 @@
           Listo / Cerrar
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL PARA EDITAR FACTURA / RECIBO YA EMITIDO -->
-  <div id="edit-receipt-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-zinc-900 text-zinc-100 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-zinc-800 fade-in my-auto">
-      <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 class="text-base font-extrabold text-white">Editar Recibo / Factura</h3>
-            <span id="edit-rec-number-badge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">REC-0001</span>
-          </div>
-          <p class="text-xs text-zinc-400 mt-0.5">Al guardar, el inventario se ajusta automáticamente: los productos quitados regresan y los nuevos se descuentan</p>
-        </div>
-        <button type="button" onclick="closeEditReceiptModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
-          <i class="fa-solid fa-xmark text-xs"></i>
-        </button>
-      </div>
-
-      <form id="edit-receipt-form" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-        <input type="hidden" id="edit-rec-index" />
-
-        <!-- Datos del Cliente y Pago -->
-        <div class="bg-zinc-950/70 p-4 rounded-xl border border-zinc-800 space-y-3">
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-user-pen text-rose-400"></i> Datos del Cliente y Pago
-          </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">Nombre del Cliente *</label>
-              <input type="text" id="edit-rec-client-name" required
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">Teléfono del Cliente *</label>
-              <input type="tel" id="edit-rec-client-phone" required
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1">Método de Pago</label>
-              <select id="edit-rec-payment-method"
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
-                <option value="Efectivo">Efectivo</option>
-                <option value="Transferencia">Transferencia</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- Agregar Producto Nuevo al Recibo -->
-        <div class="bg-zinc-950/70 p-4 rounded-xl border border-zinc-800 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-plus-circle text-emerald-400"></i> Añadir Producto al Recibo
-            </h4>
-            <span class="text-[11px] text-zinc-400">Se descuenta del inventario al guardar</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-            <div class="sm:col-span-6">
-              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Buscar Producto (Nombre o Serie)</label>
-              <input type="text" id="edit-rec-add-search" oninput="renderEditReceiptProductSelect()" placeholder="Escribe para filtrar o elige..."
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
-            </div>
-            <div class="sm:col-span-6">
-              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Producto Disponible</label>
-              <select id="edit-rec-add-product" onchange="onEditReceiptProductSelectChange()"
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-rose-500">
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-            <div id="edit-rec-add-color-wrap" class="sm:col-span-5 hidden">
-              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Color</label>
-              <select id="edit-rec-add-color"
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-rose-500">
-              </select>
-            </div>
-            <div id="edit-rec-add-qty-wrap" class="sm:col-span-3">
-              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Cantidad</label>
-              <input type="number" id="edit-rec-add-qty" value="1" min="1" step="1"
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
-            </div>
-            <div id="edit-rec-add-price-wrap" class="sm:col-span-4">
-              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Precio Unit. (C$)</label>
-              <input type="number" id="edit-rec-add-price" min="0.01" step="0.01"
-                class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
-            </div>
-          </div>
-
-          <div class="flex justify-end">
-            <button type="button" onclick="addItemToEditingReceipt()"
-              class="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5">
-              <i class="fa-solid fa-plus"></i>
-              <span>Agregar al Recibo</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Productos en el Recibo -->
-        <div>
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mb-2">Productos del Recibo</h4>
-          <div class="border border-zinc-800 rounded-xl overflow-hidden">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-zinc-950/80 border-b border-zinc-800 text-[11px] uppercase text-zinc-400">
-                <tr>
-                  <th class="py-2.5 px-3">Producto</th>
-                  <th class="py-2.5 px-2 text-center">Cant.</th>
-                  <th class="py-2.5 px-2 text-right">Precio C$/u</th>
-                  <th class="py-2.5 px-3 text-right">Subtotal</th>
-                  <th class="py-2.5 px-2 text-center">Quitar</th>
-                </tr>
-              </thead>
-              <tbody id="edit-rec-items-body" class="divide-y divide-zinc-800/80">
-              </tbody>
-            </table>
-            <div id="edit-rec-items-empty" class="hidden p-5 text-center text-zinc-400 text-xs">
-              No hay productos en este recibo. Agrega uno arriba o cancela la edición.
-            </div>
-          </div>
-        </div>
-
-        <!-- Total y Botones -->
-        <div class="pt-3 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 block">Nuevo Total del Recibo:</span>
-            <span id="edit-rec-total-display" class="text-xl font-extrabold text-rose-400">C$ 0.00</span>
-          </div>
-          <div class="flex items-center justify-end gap-2">
-            <button type="button" onclick="closeEditReceiptModal()" class="px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold rounded-xl transition">
-              Cancelar
-            </button>
-            <button type="submit" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2">
-              <i class="fa-solid fa-floppy-disk"></i>
-              <span>Guardar Cambios</span>
-            </button>
-          </div>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -2052,7 +2090,8 @@
         kardex: true,
         history: true,
         reports: true,
-        earnings: true
+        earnings: true,
+        cashflow: true
       }
     };
 
@@ -2064,11 +2103,14 @@
     let appData = {
       users: [PRIMARY_ADMIN],
       inventory: [...DEFAULT_INVENTORY],
-      receipts: []
+      receipts: [],
+      cashTransactions: []
     };
     let cart = [];
     let openActionMenuId = null;
     let pendingDeleteId = null;
+    let inventoryStockFilter = 'all';
+    let earningsFilterPreset = 'week';
 
     function loadSavedTheme() {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -2167,6 +2209,7 @@
       if (perms.history) enabledItems.push({ label: 'Historial de Recibos', icon: 'fa-clock-rotate-left', cls: 'bg-sky-950/80 text-sky-300 border-sky-800/50' });
       if (perms.reports) enabledItems.push({ label: 'Reportes de Ventas', icon: 'fa-chart-line', cls: 'bg-emerald-950/80 text-emerald-300 border-emerald-800/50' });
       if (perms.earnings) enabledItems.push({ label: 'Ganancias y Recuperación', icon: 'fa-coins', cls: 'bg-violet-950/80 text-violet-300 border-violet-800/50' });
+      if (perms.cashflow) enabledItems.push({ label: 'Caja y Flujo', icon: 'fa-cash-register', cls: 'bg-sky-950/80 text-sky-300 border-sky-800/50' });
       enabledItems.push({ label: 'Configuración', icon: 'fa-gear', cls: 'bg-zinc-950 text-zinc-100 border-zinc-700' });
 
       listEl.innerHTML = enabledItems.map(item => `
@@ -2185,7 +2228,8 @@
           kardex: true,
           history: true,
           reports: true,
-          earnings: true
+          earnings: true,
+          cashflow: true
         };
       }
       const rawPerms = (user && user.permissions && typeof user.permissions === 'object') ? user.permissions : {};
@@ -2195,7 +2239,8 @@
         kardex: Boolean(rawPerms.kardex ?? legacyAdmin),
         history: Boolean(rawPerms.history ?? legacyAdmin),
         reports: Boolean(rawPerms.reports ?? legacyAdmin),
-        earnings: Boolean(rawPerms.earnings ?? legacyAdmin)
+        earnings: Boolean(rawPerms.earnings ?? legacyAdmin),
+        cashflow: Boolean(rawPerms.cashflow ?? legacyAdmin)
       };
     }
 
@@ -2240,6 +2285,7 @@
         ? parsed.inventory.map(normalizeInventoryItem)
         : [...DEFAULT_INVENTORY];
       appData.receipts = Array.isArray(parsed.receipts) ? parsed.receipts : [];
+      appData.cashTransactions = Array.isArray(parsed.cashTransactions) ? parsed.cashTransactions : [];
       const secondaryUsers = Array.isArray(parsed.users)
         ? parsed.users
             .filter(u => u && u.username && u.username.toLowerCase() !== PRIMARY_ADMIN.username.toLowerCase())
@@ -2280,6 +2326,7 @@
             renderProfileInfoPanel();
             renderSalesReports();
             renderEarningsReport();
+            renderCashflowView();
           }
         }
       } catch (err) {
@@ -2403,6 +2450,10 @@
       document.querySelectorAll('aside .perm-earnings, nav .perm-earnings').forEach(el => {
         el.classList.toggle('hidden', !perms.earnings);
       });
+
+      document.querySelectorAll('aside .perm-cashflow, nav .perm-cashflow').forEach(el => {
+        el.classList.toggle('hidden', !perms.cashflow);
+      });
     }
 
     function getDefaultTabForUser() {
@@ -2411,6 +2462,7 @@
       if (currentUser.permissions?.history) return 'history';
       if (currentUser.permissions?.reports) return 'reports';
       if (currentUser.permissions?.earnings) return 'earnings';
+      if (currentUser.permissions?.cashflow) return 'cashflow';
       return 'billing';
     }
 
@@ -2430,7 +2482,9 @@
       renderProfileInfoPanel();
       renderSalesReports();
       renderEarningsReport();
+      renderCashflowView();
       updateDashboardStats();
+      initCashflowDefaultDate();
 
       switchTab(getDefaultTabForUser());
     }
@@ -2706,6 +2760,7 @@
         const allowHistory = document.getElementById('perm-check-history').checked;
         const allowReports = document.getElementById('perm-check-reports').checked;
         const allowEarnings = document.getElementById('perm-check-earnings').checked;
+        const allowCashflow = document.getElementById('perm-check-cashflow').checked;
 
         appData.users.push({
           username,
@@ -2716,7 +2771,8 @@
             kardex: allowKardex,
             history: allowHistory,
             reports: allowReports,
-            earnings: allowEarnings
+            earnings: allowEarnings,
+            cashflow: allowCashflow
           }
         });
 
@@ -2739,7 +2795,8 @@
           kardex: document.getElementById('modal-perm-kardex').checked,
           history: document.getElementById('modal-perm-history').checked,
           reports: document.getElementById('modal-perm-reports').checked,
-          earnings: document.getElementById('modal-perm-earnings').checked
+          earnings: document.getElementById('modal-perm-earnings').checked,
+          cashflow: document.getElementById('modal-perm-cashflow').checked
         };
 
         saveAppData();
@@ -2755,6 +2812,48 @@
       document.getElementById('billing-product-search').addEventListener('input', (e) => {
         renderBillingProducts(e.target.value);
       });
+
+      const cfForm = document.getElementById('cashflow-entry-form');
+      if (cfForm) {
+        cfForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!currentUser?.permissions?.cashflow) return;
+
+          const type = document.getElementById('cf-type').value;
+          const method = document.getElementById('cf-method').value;
+          const amount = parseFloat(document.getElementById('cf-amount').value);
+          const dateVal = document.getElementById('cf-date').value;
+          const note = document.getElementById('cf-note').value.trim();
+
+          if (isNaN(amount) || amount <= 0 || !dateVal || !note) {
+            showToast('Completa tipo, medio, monto, fecha y descripción.', 'error');
+            return;
+          }
+
+          const isoDate = new Date(`${dateVal}T12:00:00`).toISOString();
+          const displayDate = new Date(`${dateVal}T12:00:00`).toLocaleDateString('es-NI', {
+            day: '2-digit', month: '2-digit', year: 'numeric'
+          });
+
+          appData.cashTransactions.unshift({
+            id: Date.now().toString(),
+            type,
+            method,
+            amount,
+            date: displayDate,
+            isoDate,
+            note,
+            user: currentUser.username
+          });
+
+          saveAppData();
+          renderCashflowView();
+          renderEarningsReport();
+          e.target.reset();
+          initCashflowDefaultDate();
+          showToast('Movimiento registrado en Caja y Flujo.', 'success');
+        });
+      }
     }
 
     function showLoginError(msg) {
@@ -2771,6 +2870,7 @@
       if (tabName === 'history') return Boolean(currentUser.permissions?.history);
       if (tabName === 'reports') return Boolean(currentUser.permissions?.reports);
       if (tabName === 'earnings') return Boolean(currentUser.permissions?.earnings);
+      if (tabName === 'cashflow') return Boolean(currentUser.permissions?.cashflow);
       return false;
     }
 
@@ -2779,7 +2879,7 @@
         tabName = getDefaultTabForUser();
       }
 
-      const views = ['inventory', 'billing', 'history', 'reports', 'earnings', 'settings', 'users'];
+      const views = ['inventory', 'billing', 'history', 'reports', 'earnings', 'cashflow', 'settings', 'users'];
       views.forEach(v => {
         const viewEl = document.getElementById(`view-${v}`);
         const btnEl = document.getElementById(`tab-btn-${v}`);
@@ -2809,6 +2909,8 @@
         renderSalesReports();
       } else if (tabName === 'earnings') {
         renderEarningsReport();
+      } else if (tabName === 'cashflow') {
+        renderCashflowView();
       } else if (tabName === 'settings') {
         renderProfileInfoPanel();
         applyAppTheme(currentAppTheme, false);
@@ -2845,12 +2947,46 @@
       renderInventoryTable(document.getElementById('inventory-search').value);
     }
 
+    function setInventoryStockFilter(filterMode) {
+      inventoryStockFilter = filterMode;
+      renderInventoryTable(document.getElementById('inventory-search')?.value || '');
+    }
+
+    function updateInventoryFilterButtonsUI() {
+      const totalCount = appData.inventory.length;
+      const inStockCount = appData.inventory.filter(i => (Number(i.stock) || 0) > 0).length;
+      const outStockCount = appData.inventory.filter(i => (Number(i.stock) || 0) <= 0).length;
+
+      const cAll = document.getElementById('inv-count-all');
+      const cIn = document.getElementById('inv-count-in_stock');
+      const cOut = document.getElementById('inv-count-out_of_stock');
+      if (cAll) cAll.textContent = totalCount;
+      if (cIn) cIn.textContent = inStockCount;
+      if (cOut) cOut.textContent = outStockCount;
+
+      ['all', 'in_stock', 'out_of_stock'].forEach(mode => {
+        const btn = document.getElementById(`inv-filter-${mode}`);
+        if (!btn) return;
+        if (inventoryStockFilter === mode) {
+          btn.classList.add('ring-2', 'ring-white', 'shadow-md');
+        } else {
+          btn.classList.remove('ring-2', 'ring-white', 'shadow-md');
+        }
+      });
+    }
+
     function renderInventoryTable(filterText = '') {
       const tbody = document.getElementById('inventory-table-body');
       const emptyState = document.getElementById('inventory-empty-state');
       const query = filterText.toLowerCase().trim();
 
+      updateInventoryFilterButtonsUI();
+
       const filtered = appData.inventory.filter(item => {
+        const st = Number(item.stock) || 0;
+        if (inventoryStockFilter === 'in_stock' && st <= 0) return false;
+        if (inventoryStockFilter === 'out_of_stock' && st > 0) return false;
+
         if (!query) return true;
         const matchName = item.name.toLowerCase().includes(query);
         const matchSerial = item.serial && item.serial.toLowerCase().includes(query);
@@ -3061,6 +3197,7 @@
       if (perms.history) active.push('<span class="px-2 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-800/50 text-[11px] font-semibold">Historial</span>');
       if (perms.reports) active.push('<span class="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/50 text-[11px] font-semibold">Reportes</span>');
       if (perms.earnings) active.push('<span class="px-2 py-0.5 rounded bg-violet-950/80 text-violet-300 border border-violet-800/50 text-[11px] font-semibold">Ganancias</span>');
+      if (perms.cashflow) active.push('<span class="px-2 py-0.5 rounded bg-sky-950/80 text-sky-300 border border-sky-800/50 text-[11px] font-semibold">Caja y Flujo</span>');
       return `<div class="flex flex-wrap gap-1">${active.join('')}</div>`;
     }
 
@@ -3113,6 +3250,7 @@
       document.getElementById('modal-perm-history').checked = Boolean(perms.history);
       document.getElementById('modal-perm-reports').checked = Boolean(perms.reports);
       document.getElementById('modal-perm-earnings').checked = Boolean(perms.earnings);
+      document.getElementById('modal-perm-cashflow').checked = Boolean(perms.cashflow);
 
       document.getElementById('edit-user-perms-modal').classList.remove('hidden');
     }
@@ -3444,6 +3582,7 @@
       renderHistoryTable();
       renderSalesReports();
       renderEarningsReport();
+      renderCashflowView();
 
       openReceiptModal(newReceipt);
       showToast(`Recibo ${receiptNumber} emitido.`, 'success');
@@ -3649,15 +3788,10 @@
           <td class="py-3.5 px-5 text-xs font-medium text-zinc-300">${escapeHTML(rec.seller)}</td>
           <td class="py-3.5 px-5">${payBadge}</td>
           <td class="py-3.5 px-5 text-right font-extrabold text-white">${formatCurrency(rec.total)}</td>
-          <td class="py-3.5 px-5 text-right whitespace-nowrap">
-            <div class="inline-flex items-center gap-1.5">
-              <button type="button" onclick="openEditReceiptModal(${originalIdx})" class="theme-action-btn px-3 py-1.5 bg-white hover:bg-rose-600 text-zinc-950 hover:text-white text-xs font-bold rounded-lg transition border border-zinc-300">
-                <i class="fa-solid fa-pen-to-square mr-1"></i>Editar
-              </button>
-              <button type="button" onclick="viewReceiptByIndex(${originalIdx})" class="theme-action-btn px-3 py-1.5 bg-white hover:bg-rose-600 text-zinc-950 hover:text-white text-xs font-bold rounded-lg transition border border-zinc-300">
-                <i class="fa-solid fa-eye mr-1"></i>Ver Recibo
-              </button>
-            </div>
+          <td class="py-3.5 px-5 text-right">
+            <button type="button" onclick="viewReceiptByIndex(${originalIdx})" class="theme-action-btn px-3 py-1.5 bg-white hover:bg-rose-600 text-zinc-950 hover:text-white text-xs font-bold rounded-lg transition border border-zinc-300">
+              <i class="fa-solid fa-eye mr-1"></i>Ver Recibo
+            </button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -3750,7 +3884,109 @@
       if (transferEl) transferEl.textContent = formatCurrency(transferSum);
     }
 
+    function getWeekRangeByOffset(weeksAgo = 0) {
+      const now = new Date();
+      const dayOfWeek = now.getDay();
+      const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+      const mondayThisWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMonday, 0, 0, 0, 0);
+      const start = new Date(mondayThisWeek);
+      start.setDate(mondayThisWeek.getDate() - (weeksAgo * 7));
+
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      end.setHours(23, 59, 59, 999);
+      return { from: start, to: end };
+    }
+
+    function getEarningsPeriodRange(preset) {
+      const now = new Date();
+      const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+
+      if (preset === 'week') {
+        const r = getWeekRangeByOffset(0);
+        return { from: r.from, to: todayEnd, label: 'Esta semana' };
+      }
+      if (preset === 'last_week') {
+        const r = getWeekRangeByOffset(1);
+        return { from: r.from, to: r.to, label: 'Semana pasada' };
+      }
+      if (preset === 'two_weeks_ago') {
+        const r = getWeekRangeByOffset(2);
+        return { from: r.from, to: r.to, label: 'Semana antepasada' };
+      }
+      if (preset === 'month') {
+        const mStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+        return { from: mStart, to: todayEnd, label: 'Este mes' };
+      }
+      if (preset === 'all') {
+        return { from: null, to: null, label: 'Todo acumulado' };
+      }
+      return { from: null, to: null, label: 'Rango personalizado' };
+    }
+
+    function setEarningsPreset(preset) {
+      earningsFilterPreset = preset;
+      const f = document.getElementById('earnings-date-from');
+      const t = document.getElementById('earnings-date-to');
+      if (f) f.value = '';
+      if (t) t.value = '';
+      renderEarningsReport();
+    }
+
+    function onCustomEarningsDateChange() {
+      const fromVal = document.getElementById('earnings-date-from')?.value || '';
+      const toVal = document.getElementById('earnings-date-to')?.value || '';
+      earningsFilterPreset = (fromVal || toVal) ? 'custom' : 'week';
+      renderEarningsReport();
+    }
+
+    function resetEarningsFilters() {
+      const f = document.getElementById('earnings-date-from');
+      const t = document.getElementById('earnings-date-to');
+      if (f) f.value = '';
+      if (t) t.value = '';
+      earningsFilterPreset = 'week';
+      renderEarningsReport();
+    }
+
+    function updateEarningsPresetButtonsUI() {
+      ['week', 'last_week', 'two_weeks_ago', 'month', 'all'].forEach(p => {
+        const btn = document.getElementById(`earn-preset-${p}`);
+        if (!btn) return;
+        if (earningsFilterPreset === p) {
+          btn.classList.add('ring-2', 'ring-white', 'shadow-md');
+        } else {
+          btn.classList.remove('ring-2', 'ring-white', 'shadow-md');
+        }
+      });
+
+      const badge = document.getElementById('earnings-active-period-badge');
+      if (badge) {
+        const info = getEarningsPeriodRange(earningsFilterPreset);
+        badge.textContent = `Mostrando: ${info.label}`;
+      }
+    }
+
     function renderEarningsReport() {
+      const fromVal = document.getElementById('earnings-date-from')?.value || '';
+      const toVal = document.getElementById('earnings-date-to')?.value || '';
+
+      let fromDate = null;
+      let toDate = null;
+
+      if (fromVal || toVal) {
+        earningsFilterPreset = 'custom';
+        fromDate = fromVal ? new Date(`${fromVal}T00:00:00`) : null;
+        toDate = toVal ? new Date(`${toVal}T23:59:59.999`) : null;
+      } else {
+        if (earningsFilterPreset === 'custom') earningsFilterPreset = 'week';
+        const range = getEarningsPeriodRange(earningsFilterPreset);
+        fromDate = range.from;
+        toDate = range.to;
+      }
+
+      updateEarningsPresetButtonsUI();
+
       let totalRecoveredCost = 0;
       let totalGrossSales = 0;
       let totalNetProfit = 0;
@@ -3758,6 +3994,13 @@
       const byProduct = {};
 
       appData.receipts.forEach(rec => {
+        if (fromDate || toDate) {
+          const recDate = parseReceiptDate(rec);
+          if (!recDate) return;
+          if (fromDate && recDate < fromDate) return;
+          if (toDate && recDate > toDate) return;
+        }
+
         if (!Array.isArray(rec.items)) return;
         rec.items.forEach(it => {
           const qty = Number(it.qty) || 0;
@@ -3793,6 +4036,24 @@
         });
       });
 
+      // Compras de inventario registradas en Caja y Flujo dentro del mismo período
+      let periodPurchases = 0;
+      (appData.cashTransactions || []).forEach(tx => {
+        if (tx.type !== 'inventory_purchase') return;
+        if (fromDate || toDate) {
+          const txDate = parseReceiptDate(tx);
+          if (!txDate) return;
+          if (fromDate && txDate < fromDate) return;
+          if (toDate && txDate > toDate) return;
+        }
+        periodPurchases += Number(tx.amount) || 0;
+      });
+
+      // Lógica solicitada: la compra cubre primero la recuperación a costo y el excedente se descuenta de la ganancia
+      const pendingRecovery = Math.max(0, totalRecoveredCost - periodPurchases);
+      const excessOverRecovery = Math.max(0, periodPurchases - totalRecoveredCost);
+      const remainingProfit = totalNetProfit - excessOverRecovery;
+
       let stockCostTotal = 0;
       let stockSaleTotal = 0;
       appData.inventory.forEach(item => {
@@ -3804,12 +4065,18 @@
       const recEl = document.getElementById('earnings-recovered-total');
       const profEl = document.getElementById('earnings-net-profit-total');
       const grossSubEl = document.getElementById('earnings-gross-sales-sub');
+      const pPurchEl = document.getElementById('earnings-period-purchases');
+      const pPendEl = document.getElementById('earnings-pending-recovery');
+      const pRemEl = document.getElementById('earnings-remaining-profit');
       const stCostEl = document.getElementById('earnings-stock-cost');
       const stSaleEl = document.getElementById('earnings-stock-sale');
 
       if (recEl) recEl.textContent = formatCurrency(totalRecoveredCost);
       if (profEl) profEl.textContent = formatCurrency(totalNetProfit);
       if (grossSubEl) grossSubEl.textContent = `Total vendido bruto: ${formatCurrency(totalGrossSales)}`;
+      if (pPurchEl) pPurchEl.textContent = formatCurrency(periodPurchases);
+      if (pPendEl) pPendEl.textContent = formatCurrency(pendingRecovery);
+      if (pRemEl) pRemEl.textContent = formatCurrency(remainingProfit);
       if (stCostEl) stCostEl.textContent = formatCurrency(stockCostTotal);
       if (stSaleEl) stSaleEl.textContent = formatCurrency(stockSaleTotal);
 
@@ -3843,462 +4110,175 @@
       });
     }
 
-    let editingReceiptIndex = null;
-    let editingReceiptDraftItems = [];
-    let currentModalReceiptIndex = null;
-
-    function viewReceiptByIndex(index) {
-      if (appData.receipts[index]) {
-        currentModalReceiptIndex = index;
-        openReceiptModal(appData.receipts[index]);
+    function initCashflowDefaultDate() {
+      const cfDateEl = document.getElementById('cf-date');
+      if (cfDateEl && !cfDateEl.value) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        cfDateEl.value = `${yyyy}-${mm}-${dd}`;
       }
     }
 
-    function openEditReceiptFromModal() {
-      if (currentModalReceiptIndex === null || !appData.receipts[currentModalReceiptIndex]) return;
-      const idx = currentModalReceiptIndex;
-      closeReceiptModal();
-      openEditReceiptModal(idx);
+    function deleteCashTransaction(id) {
+      if (!currentUser?.permissions?.cashflow) return;
+      appData.cashTransactions = (appData.cashTransactions || []).filter(tx => tx.id !== id);
+      saveAppData();
+      renderCashflowView();
+      renderEarningsReport();
+      showToast('Movimiento eliminado de Caja y Flujo.', 'info');
     }
 
-    function getAvailableStockForEditReceipt(productId, colorName = null) {
-      const invItem = appData.inventory.find(p => p.id === productId);
-      if (!invItem) return 0;
+    function renderCashflowView() {
+      let cashIn = 0;
+      let cashOut = 0;
+      let bankIn = 0;
+      let bankOut = 0;
+      let totalInventoryPurchases = 0;
 
-      const origReceipt = (editingReceiptIndex !== null && appData.receipts[editingReceiptIndex])
-        ? appData.receipts[editingReceiptIndex]
-        : null;
+      const unifiedMovements = [];
 
-      let origQty = 0;
-      if (origReceipt && Array.isArray(origReceipt.items)) {
-        origReceipt.items.forEach(it => {
-          if (it.id === productId && (!colorName || it.colorName === colorName)) {
-            origQty += (Number(it.qty) || 0);
-          }
+      // 1. Entradas automáticas por cada recibo emitido
+      appData.receipts.forEach(rec => {
+        const amt = Number(rec.total) || 0;
+        const isBank = rec.paymentMethod === 'Transferencia';
+        if (isBank) bankIn += amt;
+        else cashIn += amt;
+
+        unifiedMovements.push({
+          id: `rec_${rec.number}`,
+          isReceipt: true,
+          isoDate: rec.isoDate || '',
+          date: rec.date || '',
+          parsedDate: parseReceiptDate(rec),
+          label: `Venta ${rec.number} — ${rec.clientName || 'Cliente'}`,
+          badge: 'Venta',
+          isPositive: true,
+          method: isBank ? 'Transferencia' : 'Efectivo',
+          amount: amt
         });
-      }
+      });
 
-      let draftQty = 0;
-      editingReceiptDraftItems.forEach(it => {
-        if (it.id === productId && (!colorName || it.colorName === colorName)) {
-          draftQty += (Number(it.qty) || 0);
+      // 2. Compras de inventario, gastos e ingresos manuales de caja
+      (appData.cashTransactions || []).forEach(tx => {
+        const amt = Number(tx.amount) || 0;
+        const isBank = tx.method === 'Transferencia';
+        const isPositive = tx.type === 'cash_in';
+
+        if (tx.type === 'inventory_purchase') {
+          totalInventoryPurchases += amt;
         }
-      });
 
-      if (colorName && Array.isArray(invItem.colors) && invItem.colors.length > 0) {
-        const cObj = invItem.colors.find(c => c.name === colorName);
-        const baseColorStock = cObj ? (Number(cObj.qty) || 0) : 0;
-        return Math.max(0, baseColorStock + origQty - draftQty);
-      }
+        if (isPositive) {
+          if (isBank) bankIn += amt;
+          else cashIn += amt;
+        } else {
+          if (isBank) bankOut += amt;
+          else cashOut += amt;
+        }
 
-      return Math.max(0, (Number(invItem.stock) || 0) + origQty - draftQty);
-    }
+        const badgeMap = {
+          inventory_purchase: 'Compra Inventario',
+          expense: 'Gasto / Envío',
+          cash_in: 'Ingreso Caja'
+        };
 
-    function openEditReceiptModal(index) {
-      const rec = appData.receipts[index];
-      if (!rec) return;
-
-      editingReceiptIndex = index;
-      editingReceiptDraftItems = Array.isArray(rec.items)
-        ? rec.items.map((it, idx) => ({
-            uid: `${it.id || 'item'}__${it.colorName || ''}__${idx}__${Date.now()}`,
-            id: it.id || null,
-            serial: it.serial || 'S/N',
-            name: it.name || 'Producto',
-            colorName: it.colorName || null,
-            cost: Number(it.cost) || 0,
-            price: Number(it.price) || 0,
-            qty: Math.max(1, parseInt(it.qty, 10) || 1)
-          }))
-        : [];
-
-      document.getElementById('edit-rec-index').value = index;
-      document.getElementById('edit-rec-number-badge').textContent = rec.number || `REC-${index + 1}`;
-      document.getElementById('edit-rec-client-name').value = rec.clientName || '';
-      document.getElementById('edit-rec-client-phone').value = rec.clientPhone || '';
-      document.getElementById('edit-rec-payment-method').value = rec.paymentMethod || 'Efectivo';
-      document.getElementById('edit-rec-add-search').value = '';
-      document.getElementById('edit-rec-add-qty').value = 1;
-
-      renderEditReceiptProductSelect();
-      renderEditReceiptItemsTable();
-
-      document.getElementById('edit-receipt-modal').classList.remove('hidden');
-    }
-
-    function closeEditReceiptModal() {
-      editingReceiptIndex = null;
-      editingReceiptDraftItems = [];
-      document.getElementById('edit-receipt-modal').classList.add('hidden');
-    }
-
-    function renderEditReceiptProductSelect() {
-      const selectEl = document.getElementById('edit-rec-add-product');
-      const query = (document.getElementById('edit-rec-add-search')?.value || '').trim().toLowerCase();
-      if (!selectEl) return;
-
-      const matches = appData.inventory.filter(p => {
-        if (!query) return true;
-        return p.name.toLowerCase().includes(query) || (p.serial && p.serial.toLowerCase().includes(query));
-      });
-
-      selectEl.innerHTML = '';
-      if (matches.length === 0) {
-        selectEl.innerHTML = `<option value="">Sin productos coincidentes</option>`;
-        document.getElementById('edit-rec-add-color-wrap').classList.add('hidden');
-        document.getElementById('edit-rec-add-price').value = '';
-        return;
-      }
-
-      matches.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = `${p.serial || 'S/N'} — ${p.name} (Stock: ${p.stock} | ${formatCurrency(p.price)})`;
-        selectEl.appendChild(opt);
-      });
-
-      onEditReceiptProductSelectChange();
-    }
-
-    function onEditReceiptProductSelectChange() {
-      const prodId = document.getElementById('edit-rec-add-product')?.value;
-      const colorWrap = document.getElementById('edit-rec-add-color-wrap');
-      const colorSelect = document.getElementById('edit-rec-add-color');
-      const qtyWrap = document.getElementById('edit-rec-add-qty-wrap');
-      const priceWrap = document.getElementById('edit-rec-add-price-wrap');
-      const priceInput = document.getElementById('edit-rec-add-price');
-
-      const prod = appData.inventory.find(p => p.id === prodId);
-      if (!prod) {
-        colorWrap.classList.add('hidden');
-        qtyWrap.className = 'sm:col-span-3';
-        priceWrap.className = 'sm:col-span-4';
-        if (priceInput) priceInput.value = '';
-        return;
-      }
-
-      if (priceInput) {
-        priceInput.value = Number(prod.price || 0).toFixed(2);
-      }
-
-      if (Array.isArray(prod.colors) && prod.colors.length > 0) {
-        colorWrap.classList.remove('hidden');
-        qtyWrap.className = 'sm:col-span-3';
-        priceWrap.className = 'sm:col-span-4';
-        colorSelect.innerHTML = prod.colors.map((c, idx) => {
-          const avail = getAvailableStockForEditReceipt(prod.id, c.name);
-          return `<option value="${idx}">${escapeHTML(c.name)} (${avail} disp.)</option>`;
-        }).join('');
-      } else {
-        colorWrap.classList.add('hidden');
-        qtyWrap.className = 'sm:col-span-4';
-        priceWrap.className = 'sm:col-span-4';
-      }
-    }
-
-    function addItemToEditingReceipt() {
-      const prodId = document.getElementById('edit-rec-add-product')?.value;
-      const prod = appData.inventory.find(p => p.id === prodId);
-      if (!prod) {
-        showToast('Selecciona un producto válido para agregar.', 'error');
-        return;
-      }
-
-      const addQty = parseInt(document.getElementById('edit-rec-add-qty')?.value, 10);
-      const addPrice = parseFloat(document.getElementById('edit-rec-add-price')?.value);
-
-      if (isNaN(addQty) || addQty <= 0) {
-        showToast('Ingresa una cantidad válida mayor a cero.', 'error');
-        return;
-      }
-      if (isNaN(addPrice) || addPrice <= 0) {
-        showToast('Ingresa un precio unitario válido mayor a cero.', 'error');
-        return;
-      }
-
-      let chosenColor = null;
-      if (Array.isArray(prod.colors) && prod.colors.length > 0) {
-        const cIdx = parseInt(document.getElementById('edit-rec-add-color')?.value, 10) || 0;
-        const cObj = prod.colors[cIdx] || prod.colors[0];
-        if (!cObj) return;
-        chosenColor = cObj.name;
-      }
-
-      const avail = getAvailableStockForEditReceipt(prod.id, chosenColor);
-      if (addQty > avail) {
-        showToast(`Solo hay ${avail} unidades disponibles para este producto${chosenColor ? ` en ${chosenColor}` : ''}.`, 'error');
-        return;
-      }
-
-      const existing = editingReceiptDraftItems.find(
-        it => it.id === prod.id && (it.colorName || null) === (chosenColor || null)
-      );
-
-      if (existing) {
-        existing.qty += addQty;
-        existing.price = addPrice;
-      } else {
-        editingReceiptDraftItems.push({
-          uid: `${prod.id}__${chosenColor || ''}__${Date.now()}__${Math.random().toString(36).slice(2, 6)}`,
-          id: prod.id,
-          serial: prod.serial || 'S/N',
-          name: prod.name,
-          colorName: chosenColor,
-          cost: Number(prod.cost) || 0,
-          price: addPrice,
-          qty: addQty
+        unifiedMovements.push({
+          id: tx.id,
+          isReceipt: false,
+          isoDate: tx.isoDate || '',
+          date: tx.date || '',
+          parsedDate: parseReceiptDate(tx),
+          label: tx.note || badgeMap[tx.type] || 'Movimiento',
+          badge: badgeMap[tx.type] || 'Movimiento',
+          isPositive,
+          method: isBank ? 'Transferencia' : 'Efectivo',
+          amount: amt
         });
+      });
+
+      const cashBalance = cashIn - cashOut;
+      const bankBalance = bankIn - bankOut;
+      const totalBalance = cashBalance + bankBalance;
+
+      const cashEl = document.getElementById('cashflow-cash-balance');
+      const cashSubEl = document.getElementById('cashflow-cash-sub');
+      const bankEl = document.getElementById('cashflow-bank-balance');
+      const bankSubEl = document.getElementById('cashflow-bank-sub');
+      const totEl = document.getElementById('cashflow-total-balance');
+      const purchSubEl = document.getElementById('cashflow-purchases-summary');
+
+      if (cashEl) cashEl.textContent = formatCurrency(cashBalance);
+      if (cashSubEl) cashSubEl.textContent = `Entró: ${formatCurrency(cashIn)} · Salió: ${formatCurrency(cashOut)}`;
+      if (bankEl) bankEl.textContent = formatCurrency(bankBalance);
+      if (bankSubEl) bankSubEl.textContent = `Entró: ${formatCurrency(bankIn)} · Salió: ${formatCurrency(bankOut)}`;
+      if (totEl) totEl.textContent = formatCurrency(totalBalance);
+      if (purchSubEl) purchSubEl.textContent = `Total invertido en compras: ${formatCurrency(totalInventoryPurchases)}`;
+
+      const filterPeriod = document.getElementById('cf-filter-period')?.value || 'all';
+      let fromDate = null;
+      let toDate = null;
+      if (filterPeriod !== 'all') {
+        const range = getEarningsPeriodRange(filterPeriod);
+        fromDate = range.from;
+        toDate = range.to;
       }
 
-      renderEditReceiptItemsTable();
-      onEditReceiptProductSelectChange();
-      showToast('Producto agregado al recibo.', 'info');
-    }
+      const filteredMovements = unifiedMovements
+        .filter(m => {
+          if (!fromDate && !toDate) return true;
+          if (!m.parsedDate) return false;
+          if (fromDate && m.parsedDate < fromDate) return false;
+          if (toDate && m.parsedDate > toDate) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          const ta = a.parsedDate ? a.parsedDate.getTime() : 0;
+          const tb = b.parsedDate ? b.parsedDate.getTime() : 0;
+          return tb - ta;
+        });
 
-    function updateEditingReceiptItemQty(uid, newQtyRaw) {
-      const item = editingReceiptDraftItems.find(it => it.uid === uid);
-      if (!item) return;
-
-      const newQty = parseInt(newQtyRaw, 10);
-      if (isNaN(newQty) || newQty <= 0) {
-        removeEditingReceiptItem(uid);
-        return;
-      }
-
-      if (item.id) {
-        const otherDraftQty = editingReceiptDraftItems
-          .filter(it => it.uid !== uid && it.id === item.id && (it.colorName || null) === (item.colorName || null))
-          .reduce((s, it) => s + (Number(it.qty) || 0), 0);
-
-        const invItem = appData.inventory.find(p => p.id === item.id);
-        if (invItem) {
-          const origReceipt = (editingReceiptIndex !== null && appData.receipts[editingReceiptIndex])
-            ? appData.receipts[editingReceiptIndex]
-            : null;
-          let origQty = 0;
-          if (origReceipt && Array.isArray(origReceipt.items)) {
-            origReceipt.items.forEach(it => {
-              if (it.id === item.id && (it.colorName || null) === (item.colorName || null)) {
-                origQty += (Number(it.qty) || 0);
-              }
-            });
-          }
-
-          let baseStock = Number(invItem.stock) || 0;
-          if (item.colorName && Array.isArray(invItem.colors) && invItem.colors.length > 0) {
-            const cObj = invItem.colors.find(c => c.name === item.colorName);
-            baseStock = cObj ? (Number(cObj.qty) || 0) : 0;
-          }
-
-          const maxAllowed = baseStock + origQty - otherDraftQty;
-          if (newQty > maxAllowed) {
-            showToast(`Máximo disponible en inventario: ${Math.max(0, maxAllowed)} unidades.`, 'error');
-            renderEditReceiptItemsTable();
-            return;
-          }
-        }
-      }
-
-      item.qty = newQty;
-      renderEditReceiptItemsTable();
-      onEditReceiptProductSelectChange();
-    }
-
-    function updateEditingReceiptItemPrice(uid, newPriceRaw) {
-      const item = editingReceiptDraftItems.find(it => it.uid === uid);
-      if (!item) return;
-
-      const newPrice = parseFloat(newPriceRaw);
-      if (isNaN(newPrice) || newPrice <= 0) {
-        showToast('Ingresa un precio válido mayor a cero.', 'error');
-        renderEditReceiptItemsTable();
-        return;
-      }
-
-      item.price = newPrice;
-      renderEditReceiptItemsTable();
-    }
-
-    function removeEditingReceiptItem(uid) {
-      editingReceiptDraftItems = editingReceiptDraftItems.filter(it => it.uid !== uid);
-      renderEditReceiptItemsTable();
-      onEditReceiptProductSelectChange();
-    }
-
-    function renderEditReceiptItemsTable() {
-      const tbody = document.getElementById('edit-rec-items-body');
-      const emptyEl = document.getElementById('edit-rec-items-empty');
-      const totalEl = document.getElementById('edit-rec-total-display');
-      if (!tbody || !emptyEl || !totalEl) return;
+      const tbody = document.getElementById('cashflow-table-body');
+      const emptyEl = document.getElementById('cashflow-empty-state');
+      if (!tbody || !emptyEl) return;
 
       tbody.innerHTML = '';
-      if (editingReceiptDraftItems.length === 0) {
+      if (filteredMovements.length === 0) {
         emptyEl.classList.remove('hidden');
-        totalEl.textContent = formatCurrency(0);
         return;
       }
-
       emptyEl.classList.add('hidden');
-      let total = 0;
 
-      editingReceiptDraftItems.forEach(item => {
-        const sub = (Number(item.price) || 0) * (Number(item.qty) || 0);
-        total += sub;
-        const colorSub = item.colorName ? ` · Color: ${escapeHTML(item.colorName)}` : '';
+      filteredMovements.forEach(m => {
+        const methodBadge = m.method === 'Efectivo'
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-800/50">Efectivo</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-950/80 text-sky-300 border border-sky-800/50">Cuenta</span>`;
 
         const tr = document.createElement('tr');
+        tr.className = 'hover:bg-zinc-800/40 transition';
         tr.innerHTML = `
-          <td class="py-2.5 px-3">
-            <p class="font-bold text-white text-xs">${escapeHTML(item.name)}</p>
-            <p class="font-mono text-[10px] text-zinc-400">${escapeHTML(item.serial || 'S/N')}${colorSub}</p>
+          <td class="py-3 px-4 text-xs text-zinc-400 whitespace-nowrap">${escapeHTML(m.date)}</td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-white text-xs">${escapeHTML(m.label)}</div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">${escapeHTML(m.badge)}</span>
           </td>
-          <td class="py-2.5 px-2 text-center">
-            <input type="number" value="${item.qty}" min="1" step="1"
-              onchange="updateEditingReceiptItemQty('${escapeHTML(item.uid)}', this.value)"
-              class="w-16 px-2 py-1 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs text-center font-bold focus:outline-none focus:ring-1 focus:ring-rose-500" />
+          <td class="py-3 px-4">${methodBadge}</td>
+          <td class="py-3 px-4 text-right font-extrabold text-xs ${m.isPositive ? 'text-emerald-400' : 'text-rose-400'}">
+            ${m.isPositive ? '+' : '-'}${formatCurrency(m.amount)}
           </td>
-          <td class="py-2.5 px-2 text-right">
-            <input type="number" value="${Number(item.price).toFixed(2)}" min="0.01" step="0.01"
-              onchange="updateEditingReceiptItemPrice('${escapeHTML(item.uid)}', this.value)"
-              class="w-24 px-2 py-1 bg-zinc-950 border border-zinc-700 text-amber-300 rounded-lg text-xs text-right font-bold focus:outline-none focus:ring-1 focus:ring-rose-500" />
-          </td>
-          <td class="py-2.5 px-3 text-right font-bold text-white text-xs">${formatCurrency(sub)}</td>
-          <td class="py-2.5 px-2 text-center">
-            <button type="button" onclick="removeEditingReceiptItem('${escapeHTML(item.uid)}')" title="Quitar producto"
-              class="px-2 py-1 bg-rose-950/70 hover:bg-rose-600 text-rose-300 hover:text-white rounded-lg text-xs font-bold transition">
-              <i class="fa-solid fa-trash"></i>
-            </button>
+          <td class="py-3 px-4 text-right">
+            ${m.isReceipt
+              ? `<span class="text-[11px] text-zinc-500">Auto</span>`
+              : `<button type="button" onclick="deleteCashTransaction('${escapeHTML(m.id)}')" class="px-2 py-1 bg-rose-950/70 hover:bg-rose-600 text-rose-300 hover:text-white rounded-lg text-[11px] font-semibold transition" title="Eliminar movimiento">
+                   <i class="fa-solid fa-trash"></i>
+                 </button>`
+            }
           </td>
         `;
         tbody.appendChild(tr);
       });
-
-      totalEl.textContent = formatCurrency(total);
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const formEl = document.getElementById('edit-receipt-form');
-      if (formEl) {
-        formEl.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (editingReceiptIndex === null) return;
-          const rec = appData.receipts[editingReceiptIndex];
-          if (!rec) return;
-
-          const clientName = document.getElementById('edit-rec-client-name').value.trim();
-          const clientPhone = document.getElementById('edit-rec-client-phone').value.trim();
-          const paymentMethod = document.getElementById('edit-rec-payment-method').value;
-
-          if (!clientName) {
-            showToast('El nombre del cliente no puede quedar vacío.', 'error');
-            return;
-          }
-          if (!clientPhone) {
-            showToast('El teléfono del cliente no puede quedar vacío.', 'error');
-            return;
-          }
-          if (editingReceiptDraftItems.length === 0) {
-            showToast('El recibo debe tener al menos un producto.', 'error');
-            return;
-          }
-
-          // 1. Devolver al inventario los productos que estaban originalmente en el recibo
-          if (Array.isArray(rec.items)) {
-            rec.items.forEach(oldItem => {
-              if (!oldItem.id) return;
-              const invItem = appData.inventory.find(p => p.id === oldItem.id);
-              if (!invItem) return;
-              const q = Number(oldItem.qty) || 0;
-              invItem.stock = (Number(invItem.stock) || 0) + q;
-              if (oldItem.colorName && Array.isArray(invItem.colors) && invItem.colors.length > 0) {
-                const cObj = invItem.colors.find(c => c.name === oldItem.colorName);
-                if (cObj) {
-                  cObj.qty = (Number(cObj.qty) || 0) + q;
-                }
-              }
-            });
-          }
-
-          // 2. Validar disponibilidad y descontar del inventario los productos editados / nuevos
-          for (const newItem of editingReceiptDraftItems) {
-            if (!newItem.id) continue;
-            const invItem = appData.inventory.find(p => p.id === newItem.id);
-            if (!invItem) continue;
-            const q = Number(newItem.qty) || 0;
-
-            if ((Number(invItem.stock) || 0) < q) {
-              if (Array.isArray(rec.items)) {
-                rec.items.forEach(oldItem => {
-                  if (!oldItem.id) return;
-                  const p2 = appData.inventory.find(x => x.id === oldItem.id);
-                  if (!p2) return;
-                  const q2 = Number(oldItem.qty) || 0;
-                  p2.stock = Math.max(0, (Number(p2.stock) || 0) - q2);
-                  if (oldItem.colorName && Array.isArray(p2.colors)) {
-                    const c2 = p2.colors.find(c => c.name === oldItem.colorName);
-                    if (c2) c2.qty = Math.max(0, (Number(c2.qty) || 0) - q2);
-                  }
-                });
-              }
-              showToast(`No hay suficiente stock de "${newItem.name}".`, 'error');
-              return;
-            }
-
-            if (newItem.colorName && Array.isArray(invItem.colors) && invItem.colors.length > 0) {
-              const cObj = invItem.colors.find(c => c.name === newItem.colorName);
-              if (cObj && (Number(cObj.qty) || 0) < q) {
-                showToast(`No hay suficiente stock de "${newItem.name}" en color ${newItem.colorName}.`, 'error');
-                return;
-              }
-            }
-          }
-
-          editingReceiptDraftItems.forEach(newItem => {
-            if (!newItem.id) return;
-            const invItem = appData.inventory.find(p => p.id === newItem.id);
-            if (!invItem) return;
-            const q = Number(newItem.qty) || 0;
-            invItem.stock = Math.max(0, (Number(invItem.stock) || 0) - q);
-            if (newItem.colorName && Array.isArray(invItem.colors) && invItem.colors.length > 0) {
-              const cObj = invItem.colors.find(c => c.name === newItem.colorName);
-              if (cObj) {
-                cObj.qty = Math.max(0, (Number(cObj.qty) || 0) - q);
-              }
-            }
-          });
-
-          const cleanedItems = editingReceiptDraftItems.map(it => ({
-            cartKey: it.colorName ? `${it.id}__${it.colorName}` : it.id,
-            id: it.id,
-            serial: it.serial || 'S/N',
-            name: it.name,
-            colorName: it.colorName || null,
-            cost: Number(it.cost) || 0,
-            price: Number(it.price) || 0,
-            qty: Math.max(1, parseInt(it.qty, 10) || 1)
-          }));
-
-          const newTotal = cleanedItems.reduce((sum, it) => sum + (it.price * it.qty), 0);
-
-          rec.clientName = clientName;
-          rec.clientPhone = clientPhone;
-          rec.paymentMethod = paymentMethod;
-          rec.items = cleanedItems;
-          rec.total = newTotal;
-          rec.editedAt = new Date().toISOString();
-          rec.editedBy = currentUser?.username || rec.seller;
-
-          saveAppData();
-          closeEditReceiptModal();
-          renderInventoryTable(document.getElementById('inventory-search').value);
-          renderBillingProducts(document.getElementById('billing-product-search').value);
-          renderHistoryTable();
-          renderSalesReports();
-          renderEarningsReport();
-          showToast(`Recibo ${rec.number} actualizado y el inventario se ajustó correctamente.`, 'success');
-        });
-      }
-    });
 
     function printDocument(type) {
       document.body.classList.remove('printing-receipt', 'printing-kardex');
