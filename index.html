@@ -862,7 +862,7 @@
             </div>
           </div>
 
-          <!-- BOTÓN ÚNICO "RELLENAR INVENTARIO" (DESPLEGABLE CON LUPITA, SIN LÍMITE DE PRODUCTOS Y CREACIÓN DE NUEVOS) -->
+          <!-- BOTONES SEPARADOS: "RELLENAR INVENTARIO" E "INGRESAR INVENTARIO NUEVO" -->
           <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 sm:p-6 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex items-center gap-3">
@@ -870,72 +870,38 @@
                   <i class="fa-solid fa-boxes-packing"></i>
                 </div>
                 <div>
-                  <h2 class="text-base font-extrabold text-white">Rellenar Inventario</h2>
-                  <p class="text-xs text-zinc-400">Busca y acumula todos los productos que quieras cambiar (sin límite) o agrega nuevos directamente</p>
+                  <h2 class="text-base font-extrabold text-white">Gestión Rápida de Stock</h2>
+                  <p class="text-xs text-zinc-400">Elige entre rellenar productos existentes o ingresar productos completamente nuevos</p>
                 </div>
               </div>
 
-              <button type="button" id="toggle-refill-drawer-btn" onclick="toggleRefillDrawer()"
-                class="px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <span>Rellenar inventario</span>
-                <span id="refill-drawer-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold">0</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button type="button" id="toggle-refill-drawer-btn" onclick="toggleRefillDrawer()"
+                  class="px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span>Rellenar inventario</span>
+                  <span id="refill-drawer-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold">0</span>
+                </button>
+
+                <button type="button" id="toggle-new-inv-drawer-btn" onclick="toggleNewInvDrawer()"
+                  class="px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Ingresar inventario nuevo</span>
+                  <span id="new-inv-drawer-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold">0</span>
+                </button>
+              </div>
             </div>
 
-            <!-- Panel Desplegable (oculto hasta tocar "Rellenar inventario") -->
+            <!-- PANEL 1: RELLENAR INVENTARIO (SOLO PRODUCTOS EXISTENTES) -->
             <div id="refill-inventory-drawer" class="hidden pt-4 border-t border-zinc-800 space-y-5 fade-in">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- Izquierda: Buscador con Lupita para ir acumulando productos (sin límite) + agregar producto nuevo -->
+                <!-- Izquierda: Buscador con Lupita (solo muestra resultados al escribir) -->
                 <div class="lg:col-span-6 space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
                       <i class="fa-solid fa-magnifying-glass text-xs"></i>
-                      <span>Buscar y acumular productos (sin límite)</span>
+                      <span>Buscar productos existentes para rellenar</span>
                     </span>
-                    <button type="button" onclick="toggleQuickNewRefillProductForm()"
-                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1">
-                      <i class="fa-solid fa-plus text-[10px]"></i>
-                      <span>Producto nuevo</span>
-                    </button>
-                  </div>
-
-                  <!-- Mini formulario opcional para agregar producto nuevo directo a la pila -->
-                  <div id="refill-new-product-box" class="hidden p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-200">Agregar Producto Nuevo al Lote</span>
-                      <button type="button" onclick="toggleQuickNewRefillProductForm(false)" class="text-xs px-2 py-0.5 rounded">
-                        <i class="fa-solid fa-xmark"></i>
-                      </button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <input type="text" id="refill-new-name" placeholder="Nombre del producto *"
-                        class="px-2.5 py-1.5 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs" />
-                      <input type="text" id="refill-new-serial" placeholder="N° Serie (opcional)"
-                        class="px-2.5 py-1.5 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs font-mono uppercase" />
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                      <div>
-                        <span class="text-[10px] text-zinc-400 block">Unidades</span>
-                        <input type="number" id="refill-new-stock" min="0" step="1" value="1"
-                          class="w-full px-2 py-1.5 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
-                      </div>
-                      <div>
-                        <span class="text-[10px] text-zinc-400 block">Costo C$</span>
-                        <input type="number" id="refill-new-cost" min="0" step="0.01" placeholder="0.00"
-                          class="w-full px-2 py-1.5 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
-                      </div>
-                      <div>
-                        <span class="text-[10px] text-zinc-400 block">Venta C$ *</span>
-                        <input type="number" id="refill-new-price" min="0.01" step="0.01" placeholder="0.00"
-                          class="w-full px-2 py-1.5 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
-                      </div>
-                    </div>
-                    <button type="button" onclick="addNewProductToRefillStack()"
-                      class="w-full py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
-                      <i class="fa-solid fa-layer-group"></i>
-                      <span>Sumar producto nuevo a la lista</span>
-                    </button>
                   </div>
 
                   <!-- Barra con Lupita -->
@@ -944,24 +910,24 @@
                       <i class="fa-solid fa-magnifying-glass text-sm"></i>
                     </span>
                     <input type="text" id="refill-search-input" oninput="renderRefillSearchResults()"
-                      placeholder="Lupita: escribe nombre, serie o color para ir acumulando..."
+                      placeholder="Escribe el nombre o serie del producto..."
                       class="w-full pl-10 pr-4 py-2.5 bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
                   </div>
 
-                  <!-- Resultados de búsqueda para ir acumulando -->
+                  <!-- Resultados de búsqueda (vacío por defecto hasta que el usuario escriba) -->
                   <div id="refill-search-results" class="space-y-2 max-h-72 overflow-y-auto pr-1 bg-zinc-950/70 p-3 rounded-xl border border-zinc-800">
                     <p class="text-xs text-zinc-400 text-center py-6">
-                      Usa la lupita para buscar productos y tocar <strong>Acumular</strong> uno tras otro sin límite.
+                      Escribe en la lupita para buscar productos existentes.
                     </p>
                   </div>
                 </div>
 
-                <!-- Derecha: Pila / Lista Acumulada para Editar Todo (Nombre, Colores, Unidades, Costo, Venta) y Guardar -->
+                <!-- Derecha: Pila / Lista Acumulada para Editar Existentes -->
                 <div class="lg:col-span-6 bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between space-y-4">
                   <div class="space-y-3">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-200">Lista Acumulada para Editar</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-200">Lista Acumulada (Existentes)</span>
                         <p id="refill-stack-summary" class="text-[11px] text-zinc-400">0 productos acumulados</p>
                       </div>
                       <button type="button" onclick="clearRefillStack()" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">
@@ -971,7 +937,7 @@
 
                     <div id="refill-stack-list" class="space-y-3 max-h-[430px] overflow-y-auto pr-1">
                       <p class="text-xs text-zinc-400 py-8 text-center">
-                        Aquí se irán amontonando todos los productos que busques y selecciones. Podrás cambiar nombre, colores, unidades, precio de costo y precio de venta de cada uno.
+                        Aquí se irán acumulando los productos existentes que selecciones para actualizar sus unidades, precios o colores.
                       </p>
                     </div>
                   </div>
@@ -994,7 +960,115 @@
                     <button type="button" onclick="saveRefillStackToInventory()"
                       class="w-full py-3 px-4 font-extrabold rounded-xl transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
                       <i class="fa-solid fa-floppy-disk"></i>
-                      <span>Guardar y Cargar en Inventario</span>
+                      <span>Guardar Cambios en Inventario</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: INGRESAR INVENTARIO NUEVO (DEDICADO SIN DUPLICACIÓN) -->
+            <div id="new-inventory-drawer" class="hidden pt-4 border-t border-zinc-800 space-y-5 fade-in">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Izquierda: Formulario para crear producto nuevo -->
+                <div class="lg:col-span-6 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-box-open text-xs"></i>
+                      <span>Datos del Producto Nuevo</span>
+                    </span>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Nombre del producto *</label>
+                        <input type="text" id="new-inv-name" placeholder="Ej. Protector de manecilla"
+                          class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                      </div>
+                      <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">N° Serie (opcional)</label>
+                        <input type="text" id="new-inv-serial" placeholder="S/N"
+                          class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs font-mono uppercase focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5">
+                      <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Unidades *</label>
+                        <input type="number" id="new-inv-stock" min="0" step="1" placeholder="0"
+                          class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                      </div>
+                      <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Precio Costo C$</label>
+                        <input type="number" id="new-inv-cost" min="0" step="0.01" placeholder="0.00"
+                          class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                      </div>
+                      <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Precio Venta C$ *</label>
+                        <input type="number" id="new-inv-price" min="0.01" step="0.01" placeholder="0.00"
+                          class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                      </div>
+                    </div>
+
+                    <!-- Colores opcionales desde creación -->
+                    <div class="pt-2 border-t border-zinc-800 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Colores (Opcional)</span>
+                        <button type="button" onclick="addNewInvFormColorRow()" class="px-2.5 py-1 rounded text-[11px] font-bold">
+                          + Color
+                        </button>
+                      </div>
+                      <div id="new-inv-form-colors" class="space-y-1.5"></div>
+                    </div>
+
+                    <button type="button" onclick="addProductToNewInvList()"
+                      class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider transition flex items-center justify-center gap-2">
+                      <i class="fa-solid fa-list-check"></i>
+                      <span>Listo / Añadir a la lista</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Derecha: Lista de Productos Nuevos por Ingresar -->
+                <div class="lg:col-span-6 bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between space-y-4">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-200">Lista de Productos Nuevos</span>
+                        <p id="new-inv-list-summary" class="text-[11px] text-zinc-400">0 productos nuevos en lista</p>
+                      </div>
+                      <button type="button" onclick="clearNewInvList()" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                        Limpiar lista
+                      </button>
+                    </div>
+
+                    <div id="new-inv-stack-list" class="space-y-3 max-h-[430px] overflow-y-auto pr-1">
+                      <p class="text-xs text-zinc-400 py-8 text-center">
+                        Llena los datos a la izquierda y toca <strong>Listo / Añadir a la lista</strong>. Cuando termines, guarda todos de un solo.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-zinc-800 space-y-3">
+                    <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5 space-y-2">
+                      <label class="flex items-center justify-between gap-2 cursor-pointer text-xs font-semibold text-zinc-200">
+                        <span>Registrar compra/surtido en Caja y Flujo (si aplica)</span>
+                        <input type="checkbox" id="new-inv-log-cashflow" onchange="toggleNewInvCashflowOptions()" class="w-4 h-4 rounded cursor-pointer" />
+                      </label>
+                      <div id="new-inv-cashflow-options" class="hidden grid-cols-2 gap-2 pt-1">
+                        <select id="new-inv-cf-method" class="px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-semibold">
+                          <option value="Efectivo">Efectivo</option>
+                          <option value="Transferencia">Cuenta / Transferencia</option>
+                        </select>
+                        <input type="date" id="new-inv-cf-date" class="px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs" />
+                      </div>
+                    </div>
+
+                    <button type="button" id="btn-save-new-inv-list" onclick="saveNewInvListToInventory()"
+                      class="w-full py-3 px-4 font-extrabold rounded-xl transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                      <i class="fa-solid fa-floppy-disk"></i>
+                      <span>Guardar e Ingresar al Inventario</span>
                     </button>
                   </div>
                 </div>
@@ -2194,9 +2268,15 @@
     };
     let cart = [];
 
-    // Pila ilimitada de productos acumulados para rellenar/editar de una sola vez
+    // Pila de productos existentes para rellenar
     let refillDrawerOpen = false;
-    let refillStack = []; // Array de objetos: { stackId, existingId, isNew, name, serial, stock, cost, price, colors: [{ name, qty }] }
+    let refillStack = []; // Array de objetos: { stackId, existingId, name, serial, stock, cost, price, colors: [{ name, qty }] }
+
+    // Lista dedicada de productos nuevos por ingresar
+    let newInvDrawerOpen = false;
+    let newInvList = []; // Array de objetos: { tempId, name, serial, stock, cost, price, colors: [{ name, qty }] }
+    let isSavingNewInv = false;
+    let isSavingRefill = false;
 
     let openActionMenuId = null;
     let openCashflowMenuId = null;
@@ -2570,8 +2650,10 @@
       applyUserAccessControls();
 
       initRestockDefaultDate();
+      initNewInvDefaultDate();
       renderRefillSearchResults();
       renderRefillStack();
+      renderNewInvStackList();
       renderInventoryTable();
       renderBillingProducts(document.getElementById('billing-product-search').value);
       renderCart();
@@ -2592,6 +2674,7 @@
       currentUser = null;
       cart = [];
       refillStack = [];
+      newInvList = [];
       openActionMenuId = null;
       document.getElementById('login-form').reset();
       showLogin();
@@ -2988,7 +3071,10 @@
     }
 
     /* =========================================================================
-       FLUJO SIMPLE "RELLENAR INVENTARIO" (LUPITA + ACUMULAR SIN LÍMITE + EDITAR TODO)
+       FLUJO 1: "RELLENAR INVENTARIO" (SOLO PRODUCTOS EXISTENTES, SIN LÍMITE)
+       - No muestra nada en la lupita hasta escribir
+       - Mantiene el teclado activo y limpia el input tras tocar "Acumular"
+       - Colores nuevos muestran "0" como placeholder (sombra)
        ========================================================================= */
     function toggleRefillDrawer(forceState) {
       refillDrawerOpen = typeof forceState === 'boolean' ? forceState : !refillDrawerOpen;
@@ -2997,62 +3083,12 @@
         drawer.classList.toggle('hidden', !refillDrawerOpen);
       }
       if (refillDrawerOpen) {
+        if (newInvDrawerOpen) toggleNewInvDrawer(false);
         const inp = document.getElementById('refill-search-input');
         if (inp) setTimeout(() => inp.focus(), 60);
         renderRefillSearchResults();
         renderRefillStack();
       }
-    }
-
-    function toggleQuickNewRefillProductForm(forceState) {
-      const box = document.getElementById('refill-new-product-box');
-      if (!box) return;
-      const nextShow = typeof forceState === 'boolean' ? forceState : box.classList.contains('hidden');
-      box.classList.toggle('hidden', !nextShow);
-      if (nextShow) {
-        const nInput = document.getElementById('refill-new-name');
-        if (nInput) setTimeout(() => nInput.focus(), 50);
-      }
-    }
-
-    function addNewProductToRefillStack() {
-      const name = (document.getElementById('refill-new-name')?.value || '').trim();
-      const rawSerial = (document.getElementById('refill-new-serial')?.value || '').trim().toUpperCase();
-      const serial = rawSerial || 'S/N';
-      const stock = Math.max(0, parseInt(document.getElementById('refill-new-stock')?.value, 10) || 0);
-      const cost = Math.max(0, parseFloat(document.getElementById('refill-new-cost')?.value) || 0);
-      const price = parseFloat(document.getElementById('refill-new-price')?.value);
-
-      if (!name) {
-        showToast('Escribe el nombre del producto nuevo.', 'error');
-        return;
-      }
-      if (isNaN(price) || price <= 0) {
-        showToast('Ingresa un precio de venta válido mayor a 0.', 'error');
-        return;
-      }
-
-      refillStack.unshift({
-        stackId: 'new_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        existingId: null,
-        isNew: true,
-        name,
-        serial,
-        stock,
-        cost,
-        price,
-        colors: []
-      });
-
-      document.getElementById('refill-new-name').value = '';
-      document.getElementById('refill-new-serial').value = '';
-      document.getElementById('refill-new-stock').value = '1';
-      document.getElementById('refill-new-cost').value = '';
-      document.getElementById('refill-new-price').value = '';
-      toggleQuickNewRefillProductForm(false);
-
-      renderRefillStack();
-      showToast(`"${name}" agregado a la lista para guardar.`, 'success');
     }
 
     function renderRefillSearchResults() {
@@ -3061,8 +3097,13 @@
 
       const query = (document.getElementById('refill-search-input')?.value || '').toLowerCase().trim();
 
+      // Punto 1: No mostrar nada si no se ha escrito nada
+      if (!query) {
+        container.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">Escribe en la lupita para buscar productos existentes.</p>`;
+        return;
+      }
+
       const matches = appData.inventory.filter(item => {
-        if (!query) return true;
         const mName = item.name.toLowerCase().includes(query);
         const mSerial = item.serial && item.serial.toLowerCase().includes(query);
         const mColor = Array.isArray(item.colors) && item.colors.some(c => c.name.toLowerCase().includes(query));
@@ -3093,7 +3134,7 @@
               <p class="text-xs font-bold text-white truncate">${escapeHTML(item.name)}</p>
               <p class="text-[10px] text-zinc-400">Costo: ${formatCurrency(item.cost || 0)} · Venta: ${formatCurrency(item.price || 0)}</p>
             </div>
-            <button type="button" onclick="accumulateProductInRefillStack('${item.id}')"
+            <button type="button" onmousedown="event.preventDefault()" onclick="accumulateProductInRefillStack('${item.id}')"
               class="px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 flex items-center gap-1">
               <i class="fa-solid fa-${alreadyInStack ? 'plus-circle' : 'plus'} text-[11px]"></i>
               <span>${alreadyInStack ? 'En lista (+)' : 'Acumular'}</span>
@@ -3112,23 +3153,29 @@
         existingEntry.stock = (Number(existingEntry.stock) || 0) + 1;
         renderRefillStack();
         showToast(`Sumada +1 unidad a "${existingEntry.name}" en la lista.`, 'info');
-        return;
+      } else {
+        refillStack.unshift({
+          stackId: 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          existingId: prod.id,
+          name: prod.name,
+          serial: prod.serial || 'S/N',
+          stock: Number(prod.stock) || 0,
+          cost: Number(prod.cost) || 0,
+          price: Number(prod.price) || 0,
+          colors: Array.isArray(prod.colors)
+            ? prod.colors.map(c => ({ name: c.name, qty: c.qty === 0 ? '' : c.qty }))
+            : []
+        });
+        renderRefillStack();
       }
 
-      refillStack.unshift({
-        stackId: 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        existingId: prod.id,
-        isNew: false,
-        name: prod.name,
-        serial: prod.serial || 'S/N',
-        stock: Number(prod.stock) || 0,
-        cost: Number(prod.cost) || 0,
-        price: Number(prod.price) || 0,
-        colors: Array.isArray(prod.colors) ? prod.colors.map(c => ({ name: c.name, qty: Number(c.qty) || 0 })) : []
-      });
-
+      // Puntos 2 y 3: Limpiar el texto de la lupa y mantener el enfoque/teclado abierto
+      const searchInp = document.getElementById('refill-search-input');
+      if (searchInp) {
+        searchInp.value = '';
+        searchInp.focus();
+      }
       renderRefillSearchResults();
-      renderRefillStack();
     }
 
     function removeFromRefillStack(stackId) {
@@ -3165,7 +3212,8 @@
       const item = refillStack.find(r => r.stackId === stackId);
       if (!item) return;
       if (!Array.isArray(item.colors)) item.colors = [];
-      item.colors.push({ name: '', qty: 0 });
+      // Punto 4: qty vacío '' para que muestre el placeholder="0" como sombra sin valor escrito
+      item.colors.push({ name: '', qty: '' });
       renderRefillStack();
     }
 
@@ -3175,7 +3223,7 @@
       if (prop === 'name') {
         item.colors[colorIdx].name = String(rawVal);
       } else if (prop === 'qty') {
-        item.colors[colorIdx].qty = Math.max(0, parseInt(rawVal, 10) || 0);
+        item.colors[colorIdx].qty = rawVal === '' ? '' : Math.max(0, parseInt(rawVal, 10) || 0);
       }
     }
 
@@ -3203,35 +3251,36 @@
       if (refillStack.length === 0) {
         listEl.innerHTML = `
           <p class="text-xs text-zinc-400 py-8 text-center">
-            Aquí se irán amontonando todos los productos que busques y selecciones (sin límite). Podrás cambiar nombre, colores, unidades, precio de costo y precio de venta de cada uno.
+            Aquí se irán acumulando los productos existentes que selecciones para actualizar sus unidades, precios o colores.
           </p>
         `;
         return;
       }
 
       listEl.innerHTML = refillStack.map((item, idx) => {
-        const colorsHtml = (Array.isArray(item.colors) ? item.colors : []).map((c, cIdx) => `
-          <div class="flex items-center gap-1.5 mt-1.5">
-            <input type="text" value="${escapeHTML(c.name)}" placeholder="Color (Ej. Negro)"
-              onchange="updateRefillStackColor('${item.stackId}', ${cIdx}, 'name', this.value)"
-              class="flex-1 px-2 py-1 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs" />
-            <input type="number" min="0" step="1" value="${c.qty}"
-              onchange="updateRefillStackColor('${item.stackId}', ${cIdx}, 'qty', this.value)"
-              class="w-16 px-2 py-1 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs text-center font-bold" />
-            <button type="button" onclick="removeRefillStackColor('${item.stackId}', ${cIdx})" class="px-1.5 py-1 rounded text-xs">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-        `).join('');
+        const colorsHtml = (Array.isArray(item.colors) ? item.colors : []).map((c, cIdx) => {
+          const displayQty = (c.qty === '' || c.qty === null || c.qty === undefined || Number(c.qty) === 0) ? '' : c.qty;
+          return `
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <input type="text" value="${escapeHTML(c.name)}" placeholder="Color (Ej. Negro)"
+                onchange="updateRefillStackColor('${item.stackId}', ${cIdx}, 'name', this.value)"
+                class="flex-1 px-2 py-1 bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs" />
+              <input type="number" min="0" step="1" value="${displayQty}" placeholder="0"
+                onchange="updateRefillStackColor('${item.stackId}', ${cIdx}, 'qty', this.value)"
+                class="w-16 px-2 py-1 bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs text-center font-bold" />
+              <button type="button" onclick="removeRefillStackColor('${item.stackId}', ${cIdx})" class="px-1.5 py-1 rounded text-xs">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
 
         return `
           <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-zinc-800 text-zinc-200">#${refillStack.length - idx}</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                  item.isNew ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-800/50' : 'bg-zinc-800 text-zinc-300'
-                }">${item.isNew ? 'Producto Nuevo' : 'Existente'}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">Existente</span>
               </div>
               <button type="button" onclick="removeFromRefillStack('${item.stackId}')" class="px-2 py-1 rounded-lg text-xs font-bold">
                 <i class="fa-solid fa-trash text-[11px]"></i>
@@ -3289,55 +3338,413 @@
     }
 
     function saveRefillStackToInventory() {
+      if (isSavingRefill) return;
       if (!currentUser?.permissions?.inventory) return;
       if (refillStack.length === 0) {
         showToast('Busca y acumula al menos un producto antes de guardar.', 'error');
         return;
       }
 
-      let addedPurchaseCost = 0;
-      let processedCount = 0;
+      isSavingRefill = true;
+      try {
+        let addedPurchaseCost = 0;
+        let processedCount = 0;
 
-      for (const item of refillStack) {
-        const cleanName = String(item.name || '').trim();
-        const cleanSerial = (String(item.serial || '').trim() || 'S/N').toUpperCase();
-        const newStock = Math.max(0, parseInt(item.stock, 10) || 0);
-        const newCost = Math.max(0, parseFloat(item.cost) || 0);
-        const newPrice = parseFloat(item.price);
+        for (const item of refillStack) {
+          const cleanName = String(item.name || '').trim();
+          const cleanSerial = (String(item.serial || '').trim() || 'S/N').toUpperCase();
+          const newStock = Math.max(0, parseInt(item.stock, 10) || 0);
+          const newCost = Math.max(0, parseFloat(item.cost) || 0);
+          const newPrice = parseFloat(item.price);
 
-        if (!cleanName || isNaN(newPrice) || newPrice <= 0) {
-          showToast(`Revisa nombre y precio de venta válido en "${cleanName || 'un producto'}".`, 'error');
-          return;
-        }
-
-        const cleanColors = normalizeColors(item.colors);
-        if (cleanColors.length > 0) {
-          const sumCol = cleanColors.reduce((s, c) => s + c.qty, 0);
-          if (sumCol !== newStock) {
-            showToast(`En "${cleanName}", la suma de colores (${sumCol}) no coincide con las unidades (${newStock}).`, 'error');
+          if (!cleanName || isNaN(newPrice) || newPrice <= 0) {
+            showToast(`Revisa nombre y precio de venta válido en "${cleanName || 'un producto'}".`, 'error');
             return;
           }
+
+          const cleanColors = normalizeColors(item.colors);
+          if (cleanColors.length > 0) {
+            const sumCol = cleanColors.reduce((s, c) => s + c.qty, 0);
+            if (sumCol !== newStock) {
+              showToast(`En "${cleanName}", la suma de colores (${sumCol}) no coincide con las unidades (${newStock}).`, 'error');
+              return;
+            }
+          }
+
+          if (item.existingId) {
+            const existingProd = appData.inventory.find(p => p.id === item.existingId);
+            if (existingProd) {
+              const prevStock = Number(existingProd.stock) || 0;
+              const diffUnits = Math.max(0, newStock - prevStock);
+              addedPurchaseCost += diffUnits * newCost;
+
+              existingProd.name = cleanName;
+              existingProd.serial = cleanSerial;
+              existingProd.stock = newStock;
+              existingProd.cost = newCost;
+              existingProd.price = newPrice;
+              existingProd.colors = cleanColors;
+              processedCount++;
+            }
+          }
         }
 
-        if (!item.isNew && item.existingId) {
-          const existingProd = appData.inventory.find(p => p.id === item.existingId);
-          if (existingProd) {
-            const prevStock = Number(existingProd.stock) || 0;
-            const diffUnits = Math.max(0, newStock - prevStock);
-            addedPurchaseCost += diffUnits * newCost;
+        const logCashflow = document.getElementById('restock-log-cashflow')?.checked;
+        if (logCashflow && addedPurchaseCost > 0 && currentUser?.permissions?.cashflow) {
+          const cfMethod = document.getElementById('restock-cf-method')?.value || 'Efectivo';
+          const cfDateInput = document.getElementById('restock-cf-date')?.value;
+          const dateObj = cfDateInput ? new Date(`${cfDateInput}T12:00:00`) : new Date();
+          const isoDate = dateObj.toISOString();
+          const displayDate = dateObj.toLocaleDateString('es-NI', {
+            day: '2-digit', month: '2-digit', year: 'numeric'
+          });
 
-            existingProd.name = cleanName;
-            existingProd.serial = cleanSerial;
-            existingProd.stock = newStock;
-            existingProd.cost = newCost;
-            existingProd.price = newPrice;
-            existingProd.colors = cleanColors;
-            processedCount++;
+          appData.cashTransactions.unshift({
+            id: Date.now().toString(),
+            type: 'inventory_purchase',
+            method: cfMethod,
+            amount: addedPurchaseCost,
+            date: displayDate,
+            isoDate,
+            note: `Relleno de inventario (${processedCount} producto(s))`,
+            user: currentUser.username
+          });
+        }
+
+        refillStack = [];
+        saveAppData();
+        renderRefillSearchResults();
+        renderRefillStack();
+        renderInventoryTable(document.getElementById('inventory-search').value);
+        renderBillingProducts(document.getElementById('billing-product-search').value);
+        renderEarningsReport();
+        renderCashflowView();
+        toggleRefillDrawer(false);
+
+        showToast(`${processedCount} producto(s) actualizados en el inventario.`, 'success');
+      } finally {
+        isSavingRefill = false;
+      }
+    }
+
+    /* =========================================================================
+       FLUJO 2: "INGRESAR INVENTARIO NUEVO" (DEDICADO Y SIN DUPLICACIÓN)
+       ========================================================================= */
+    function initNewInvDefaultDate() {
+      const dateInput = document.getElementById('new-inv-cf-date');
+      if (dateInput && !dateInput.value) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    function toggleNewInvCashflowOptions() {
+      const checked = document.getElementById('new-inv-log-cashflow')?.checked;
+      const opts = document.getElementById('new-inv-cashflow-options');
+      if (!opts) return;
+      opts.classList.toggle('hidden', !checked);
+      opts.classList.toggle('grid', Boolean(checked));
+    }
+
+    function toggleNewInvDrawer(forceState) {
+      newInvDrawerOpen = typeof forceState === 'boolean' ? forceState : !newInvDrawerOpen;
+      const drawer = document.getElementById('new-inventory-drawer');
+      if (drawer) {
+        drawer.classList.toggle('hidden', !newInvDrawerOpen);
+      }
+      if (newInvDrawerOpen) {
+        if (refillDrawerOpen) toggleRefillDrawer(false);
+        const inp = document.getElementById('new-inv-name');
+        if (inp) setTimeout(() => inp.focus(), 60);
+        renderNewInvStackList();
+      }
+    }
+
+    function addNewInvFormColorRow(name = '', qty = '') {
+      const container = document.getElementById('new-inv-form-colors');
+      if (!container) return;
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-1.5 new-inv-form-color-row';
+      row.innerHTML = `
+        <input type="text" value="${escapeHTML(name)}" placeholder="Color (Ej. Negro)"
+          class="new-inv-color-name flex-1 px-2.5 py-1.5 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs" />
+        <input type="number" min="0" step="1" value="${qty}" placeholder="0"
+          class="new-inv-color-qty w-20 px-2 py-1.5 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs text-center font-bold" />
+        <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1 rounded text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      `;
+      container.appendChild(row);
+    }
+
+    function addProductToNewInvList() {
+      const nameEl = document.getElementById('new-inv-name');
+      const serialEl = document.getElementById('new-inv-serial');
+      const stockEl = document.getElementById('new-inv-stock');
+      const costEl = document.getElementById('new-inv-cost');
+      const priceEl = document.getElementById('new-inv-price');
+
+      const name = (nameEl?.value || '').trim();
+      const serial = (serialEl?.value || '').trim().toUpperCase() || 'S/N';
+      const stock = Math.max(0, parseInt(stockEl?.value, 10) || 0);
+      const cost = Math.max(0, parseFloat(costEl?.value) || 0);
+      const price = parseFloat(priceEl?.value);
+
+      if (!name) {
+        showToast('Escribe el nombre del producto nuevo.', 'error');
+        nameEl?.focus();
+        return;
+      }
+      if (isNaN(price) || price <= 0) {
+        showToast('Ingresa un precio de venta válido mayor a 0.', 'error');
+        priceEl?.focus();
+        return;
+      }
+
+      const colorRows = document.querySelectorAll('.new-inv-form-color-row');
+      const colors = [];
+      let totalColorQty = 0;
+      colorRows.forEach(r => {
+        const cName = r.querySelector('.new-inv-color-name')?.value.trim() || '';
+        const rawQty = r.querySelector('.new-inv-color-qty')?.value || '';
+        const cQty = Math.max(0, parseInt(rawQty, 10) || 0);
+        if (cName) {
+          colors.push({ name: cName, qty: cQty === 0 ? '' : cQty });
+          totalColorQty += cQty;
+        }
+      });
+
+      if (colors.length > 0 && totalColorQty !== stock) {
+        showToast(`La suma de colores (${totalColorQty}) no coincide con las unidades (${stock}).`, 'error');
+        return;
+      }
+
+      const uniqueTempId = 'newitem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      newInvList.unshift({
+        tempId: uniqueTempId,
+        name,
+        serial,
+        stock,
+        cost,
+        price,
+        colors
+      });
+
+      if (nameEl) nameEl.value = '';
+      if (serialEl) serialEl.value = '';
+      if (stockEl) stockEl.value = '';
+      if (costEl) costEl.value = '';
+      if (priceEl) priceEl.value = '';
+      const colorsContainer = document.getElementById('new-inv-form-colors');
+      if (colorsContainer) colorsContainer.innerHTML = '';
+
+      renderNewInvStackList();
+      nameEl?.focus();
+      showToast(`"${name}" añadido a la lista de productos nuevos.`, 'success');
+    }
+
+    function removeFromNewInvList(tempId) {
+      newInvList = newInvList.filter(item => item.tempId !== tempId);
+      renderNewInvStackList();
+    }
+
+    function clearNewInvList() {
+      newInvList = [];
+      renderNewInvStackList();
+    }
+
+    function updateNewInvListField(tempId, field, rawVal) {
+      const item = newInvList.find(r => r.tempId === tempId);
+      if (!item) return;
+
+      if (field === 'name') {
+        item.name = String(rawVal);
+      } else if (field === 'serial') {
+        item.serial = String(rawVal).toUpperCase();
+      } else if (field === 'stock') {
+        item.stock = Math.max(0, parseInt(rawVal, 10) || 0);
+      } else if (field === 'cost') {
+        item.cost = Math.max(0, parseFloat(rawVal) || 0);
+      } else if (field === 'price') {
+        item.price = Math.max(0, parseFloat(rawVal) || 0);
+      }
+      updateNewInvListSummaryOnly();
+    }
+
+    function addColorToNewInvListItem(tempId) {
+      const item = newInvList.find(r => r.tempId === tempId);
+      if (!item) return;
+      if (!Array.isArray(item.colors)) item.colors = [];
+      item.colors.push({ name: '', qty: '' });
+      renderNewInvStackList();
+    }
+
+    function updateNewInvListColor(tempId, colorIdx, prop, rawVal) {
+      const item = newInvList.find(r => r.tempId === tempId);
+      if (!item || !Array.isArray(item.colors) || !item.colors[colorIdx]) return;
+      if (prop === 'name') {
+        item.colors[colorIdx].name = String(rawVal);
+      } else if (prop === 'qty') {
+        item.colors[colorIdx].qty = rawVal === '' ? '' : Math.max(0, parseInt(rawVal, 10) || 0);
+      }
+    }
+
+    function removeNewInvListColor(tempId, colorIdx) {
+      const item = newInvList.find(r => r.tempId === tempId);
+      if (!item || !Array.isArray(item.colors)) return;
+      item.colors.splice(colorIdx, 1);
+      renderNewInvStackList();
+    }
+
+    function updateNewInvListSummaryOnly() {
+      const badge = document.getElementById('new-inv-drawer-badge');
+      const summary = document.getElementById('new-inv-list-summary');
+      const count = newInvList.length;
+      const unitsSum = newInvList.reduce((s, r) => s + (Number(r.stock) || 0), 0);
+      if (badge) badge.textContent = count;
+      if (summary) summary.textContent = `${count} ${count === 1 ? 'producto nuevo' : 'productos nuevos'} · ${unitsSum} unidades en total`;
+    }
+
+    function renderNewInvStackList() {
+      updateNewInvListSummaryOnly();
+      const listEl = document.getElementById('new-inv-stack-list');
+      if (!listEl) return;
+
+      if (newInvList.length === 0) {
+        listEl.innerHTML = `
+          <p class="text-xs text-zinc-400 py-8 text-center">
+            Llena los datos a la izquierda y toca <strong>Listo / Añadir a la lista</strong>. Cuando termines, guarda todos de un solo.
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = newInvList.map((item, idx) => {
+        const colorsHtml = (Array.isArray(item.colors) ? item.colors : []).map((c, cIdx) => {
+          const displayQty = (c.qty === '' || c.qty === null || c.qty === undefined || Number(c.qty) === 0) ? '' : c.qty;
+          return `
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <input type="text" value="${escapeHTML(c.name)}" placeholder="Color (Ej. Negro)"
+                onchange="updateNewInvListColor('${item.tempId}', ${cIdx}, 'name', this.value)"
+                class="flex-1 px-2 py-1 bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs" />
+              <input type="number" min="0" step="1" value="${displayQty}" placeholder="0"
+                onchange="updateNewInvListColor('${item.tempId}', ${cIdx}, 'qty', this.value)"
+                class="w-16 px-2 py-1 bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs text-center font-bold" />
+              <button type="button" onclick="removeNewInvListColor('${item.tempId}', ${cIdx})" class="px-1.5 py-1 rounded text-xs">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-zinc-800 text-zinc-200">#${newInvList.length - idx}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/50">Nuevo</span>
+              </div>
+              <button type="button" onclick="removeFromNewInvList('${item.tempId}')" class="px-2 py-1 rounded-lg text-xs font-bold">
+                <i class="fa-solid fa-trash text-[11px]"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="sm:col-span-8">
+                <span class="text-[10px] text-zinc-400 block">Nombre del producto</span>
+                <input type="text" value="${escapeHTML(item.name)}"
+                  onchange="updateNewInvListField('${item.tempId}', 'name', this.value)"
+                  class="w-full px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
+              </div>
+              <div class="sm:col-span-4">
+                <span class="text-[10px] text-zinc-400 block">N° Serie</span>
+                <input type="text" value="${escapeHTML(item.serial || 'S/N')}"
+                  onchange="updateNewInvListField('${item.tempId}', 'serial', this.value)"
+                  class="w-full px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-mono uppercase" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <span class="text-[10px] text-zinc-400 block">Unidades</span>
+                <input type="number" min="0" step="1" value="${item.stock}"
+                  onchange="updateNewInvListField('${item.tempId}', 'stock', this.value)"
+                  class="w-full px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-extrabold" />
+              </div>
+              <div>
+                <span class="text-[10px] text-zinc-400 block">Precio costo (C$)</span>
+                <input type="number" min="0" step="0.01" value="${Number(item.cost || 0).toFixed(2)}"
+                  onchange="updateNewInvListField('${item.tempId}', 'cost', this.value)"
+                  class="w-full px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
+              </div>
+              <div>
+                <span class="text-[10px] text-zinc-400 block">Precio venta (C$)</span>
+                <input type="number" min="0.01" step="0.01" value="${Number(item.price || 0).toFixed(2)}"
+                  onchange="updateNewInvListField('${item.tempId}', 'price', this.value)"
+                  class="w-full px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-extrabold" />
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-zinc-800/80">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Colores (opcional)</span>
+                <button type="button" onclick="addColorToNewInvListItem('${item.tempId}')" class="px-2 py-0.5 rounded text-[10px] font-bold">
+                  + Color
+                </button>
+              </div>
+              ${colorsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveNewInvListToInventory() {
+      if (isSavingNewInv) return;
+      if (!currentUser?.permissions?.inventory) return;
+      if (newInvList.length === 0) {
+        showToast('Añade al menos un producto nuevo a la lista antes de guardar.', 'error');
+        return;
+      }
+
+      isSavingNewInv = true;
+      const saveBtn = document.getElementById('btn-save-new-inv-list');
+      if (saveBtn) saveBtn.disabled = true;
+
+      try {
+        // Copia única de la lista y vaciado inmediato para evitar doble clic o duplicación
+        const itemsToInsert = [...newInvList];
+        let totalNewPurchaseCost = 0;
+        const validatedRecords = [];
+
+        for (let i = 0; i < itemsToInsert.length; i++) {
+          const item = itemsToInsert[i];
+          const cleanName = String(item.name || '').trim();
+          const cleanSerial = (String(item.serial || '').trim() || 'S/N').toUpperCase();
+          const newStock = Math.max(0, parseInt(item.stock, 10) || 0);
+          const newCost = Math.max(0, parseFloat(item.cost) || 0);
+          const newPrice = parseFloat(item.price);
+
+          if (!cleanName || isNaN(newPrice) || newPrice <= 0) {
+            showToast(`Revisa nombre y precio de venta válido en "${cleanName || 'un producto'}".`, 'error');
+            return;
           }
-        } else {
-          addedPurchaseCost += newStock * newCost;
-          appData.inventory.unshift({
-            id: Date.now().toString() + '_' + Math.random().toString(36).slice(2, 6),
+
+          const cleanColors = normalizeColors(item.colors);
+          if (cleanColors.length > 0) {
+            const sumCol = cleanColors.reduce((s, c) => s + c.qty, 0);
+            if (sumCol !== newStock) {
+              showToast(`En "${cleanName}", la suma de colores (${sumCol}) no coincide con las unidades (${newStock}).`, 'error');
+              return;
+            }
+          }
+
+          totalNewPurchaseCost += newStock * newCost;
+          validatedRecords.push({
+            id: `prod_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}`,
             serial: cleanSerial,
             name: cleanName,
             cost: newCost,
@@ -3345,43 +3752,50 @@
             stock: newStock,
             colors: cleanColors
           });
-          processedCount++;
         }
+
+        // Insertar exactamente una vez cada producto validado
+        for (let i = validatedRecords.length - 1; i >= 0; i--) {
+          appData.inventory.unshift(validatedRecords[i]);
+        }
+
+        const logCashflow = document.getElementById('new-inv-log-cashflow')?.checked;
+        if (logCashflow && totalNewPurchaseCost > 0 && currentUser?.permissions?.cashflow) {
+          const cfMethod = document.getElementById('new-inv-cf-method')?.value || 'Efectivo';
+          const cfDateInput = document.getElementById('new-inv-cf-date')?.value;
+          const dateObj = cfDateInput ? new Date(`${cfDateInput}T12:00:00`) : new Date();
+          const isoDate = dateObj.toISOString();
+          const displayDate = dateObj.toLocaleDateString('es-NI', {
+            day: '2-digit', month: '2-digit', year: 'numeric'
+          });
+
+          appData.cashTransactions.unshift({
+            id: `cf_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            type: 'inventory_purchase',
+            method: cfMethod,
+            amount: totalNewPurchaseCost,
+            date: displayDate,
+            isoDate,
+            note: `Ingreso de inventario nuevo (${validatedRecords.length} producto(s))`,
+            user: currentUser.username
+          });
+        }
+
+        newInvList = [];
+        saveAppData();
+        renderNewInvStackList();
+        renderInventoryTable(document.getElementById('inventory-search').value);
+        renderRefillSearchResults();
+        renderBillingProducts(document.getElementById('billing-product-search').value);
+        renderEarningsReport();
+        renderCashflowView();
+        toggleNewInvDrawer(false);
+
+        showToast(`${validatedRecords.length} producto(s) nuevo(s) ingresados al inventario.`, 'success');
+      } finally {
+        isSavingNewInv = false;
+        if (saveBtn) saveBtn.disabled = false;
       }
-
-      const logCashflow = document.getElementById('restock-log-cashflow')?.checked;
-      if (logCashflow && addedPurchaseCost > 0 && currentUser?.permissions?.cashflow) {
-        const cfMethod = document.getElementById('restock-cf-method')?.value || 'Efectivo';
-        const cfDateInput = document.getElementById('restock-cf-date')?.value;
-        const dateObj = cfDateInput ? new Date(`${cfDateInput}T12:00:00`) : new Date();
-        const isoDate = dateObj.toISOString();
-        const displayDate = dateObj.toLocaleDateString('es-NI', {
-          day: '2-digit', month: '2-digit', year: 'numeric'
-        });
-
-        appData.cashTransactions.unshift({
-          id: Date.now().toString(),
-          type: 'inventory_purchase',
-          method: cfMethod,
-          amount: addedPurchaseCost,
-          date: displayDate,
-          isoDate,
-          note: `Relleno de inventario (${processedCount} producto(s))`,
-          user: currentUser.username
-        });
-      }
-
-      refillStack = [];
-      saveAppData();
-      renderRefillSearchResults();
-      renderRefillStack();
-      renderInventoryTable(document.getElementById('inventory-search').value);
-      renderBillingProducts(document.getElementById('billing-product-search').value);
-      renderEarningsReport();
-      renderCashflowView();
-      toggleRefillDrawer(false);
-
-      showToast(`${processedCount} producto(s) guardados y cargados en el inventario.`, 'success');
     }
 
     function toggleProductActionMenu(id, event) {
