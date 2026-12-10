@@ -31,32 +31,57 @@
     };
   </script>
   <style>
-    /* Estilos personalizados para impresión de Recibos y Kardex */
+    /* Estilos personalizados para impresión de Recibos y Kardex (sin hojas en blanco) */
     @media print {
       @page {
         size: letter portrait;
         margin: 0.4in;
       }
-      body * {
-        visibility: hidden;
+      html, body {
+        height: auto !important;
+        min-height: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
       }
-      body.printing-receipt #printable-receipt,
-      body.printing-receipt #printable-receipt * {
-        visibility: visible;
+      body.printing-receipt > *:not(#receipt-modal),
+      body.printing-kardex > *:not(#kardex-modal) {
+        display: none !important;
+      }
+      body.printing-receipt #receipt-modal,
+      body.printing-kardex #kardex-modal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
+      body.printing-receipt #receipt-modal > div,
+      body.printing-kardex #kardex-modal > div {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       body.printing-receipt #printable-receipt {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+        position: static !important;
+        width: 100% !important;
         box-shadow: none !important;
         border: none !important;
         padding: 10px !important;
         margin: 0 !important;
-      }
-      body.printing-kardex #printable-kardex,
-      body.printing-kardex #printable-kardex * {
-        visibility: visible;
+        background: #ffffff !important;
+        color: #000000 !important;
       }
       body.printing-kardex #printable-kardex {
         position: static !important;
@@ -66,29 +91,26 @@
         border: none !important;
         padding: 0 !important;
         margin: 0 !important;
-      }
-      body.printing-kardex #kardex-modal {
-        position: static !important;
         background: #ffffff !important;
-        padding: 0 !important;
-        display: block !important;
-        overflow: visible !important;
-      }
-      body.printing-kardex #kardex-modal > div {
-        max-width: 100% !important;
-        width: 100% !important;
-        box-shadow: none !important;
-        border: none !important;
-        border-radius: 0 !important;
+        color: #000000 !important;
       }
       body.printing-kardex #printable-kardex table {
+        width: 100% !important;
         font-size: 9.5pt !important;
         line-height: 1.25 !important;
         border-collapse: collapse !important;
       }
+      body.printing-kardex #printable-kardex thead {
+        display: table-header-group;
+      }
+      body.printing-kardex #printable-kardex tfoot {
+        display: table-row-group;
+      }
       body.printing-kardex #printable-kardex th,
       body.printing-kardex #printable-kardex td {
         padding: 3.5px 6px !important;
+        color: #000000 !important;
+        border-color: #52525b !important;
       }
       body.printing-kardex #printable-kardex tr {
         break-inside: avoid;
@@ -1093,25 +1115,65 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2 bg-zinc-950/70 p-3 rounded-xl border border-zinc-800">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mr-1">Mostrar:</span>
-                <button type="button" id="inv-filter-all" onclick="setInventoryStockFilter('all')"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-                  <span>Todos</span>
-                  <span id="inv-count-all" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
-                </button>
-                <button type="button" id="inv-filter-in_stock" onclick="setInventoryStockFilter('in_stock')"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-                  <i class="fa-solid fa-circle-check text-[11px]"></i>
-                  <span>En existencia</span>
-                  <span id="inv-count-in_stock" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
-                </button>
-                <button type="button" id="inv-filter-out_of_stock" onclick="setInventoryStockFilter('out_of_stock')"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-                  <i class="fa-solid fa-circle-exclamation text-[11px]"></i>
-                  <span>Agotados (Lista de compra)</span>
-                  <span id="inv-count-out_of_stock" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
-                </button>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-950/70 p-3 rounded-xl border border-zinc-800">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mr-1">Mostrar:</span>
+                  <button type="button" id="inv-filter-all" onclick="setInventoryStockFilter('all')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <span>Todos</span>
+                    <span id="inv-count-all" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+                  </button>
+                  <button type="button" id="inv-filter-in_stock" onclick="setInventoryStockFilter('in_stock')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check text-[11px]"></i>
+                    <span>En existencia</span>
+                    <span id="inv-count-in_stock" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+                  </button>
+                  <button type="button" id="inv-filter-out_of_stock" onclick="setInventoryStockFilter('out_of_stock')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-exclamation text-[11px]"></i>
+                    <span>Agotados (Lista de compra)</span>
+                    <span id="inv-count-out_of_stock" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+                  </button>
+                </div>
+
+                <!-- Botón desplegable para organizar el inventario -->
+                <div class="relative inline-block text-left inv-sort-wrapper">
+                  <button type="button" id="inv-sort-dropdown-btn" onclick="toggleInventorySortMenu(event)"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-down-short-wide text-[11px]"></i>
+                    <span>Organizar inventario por: <strong id="inv-sort-current-label">Por más reciente</strong></span>
+                    <i id="inv-sort-chevron" class="fa-solid fa-chevron-down text-[10px]"></i>
+                  </button>
+
+                  <div id="inv-sort-dropdown-menu" onclick="event.stopPropagation()"
+                    class="hidden absolute right-0 mt-1.5 w-56 bg-zinc-900 rounded-xl shadow-2xl border border-zinc-700 py-1.5 z-30 text-left fade-in">
+                    <button type="button" id="inv-sort-opt-recent" onclick="setInventorySortOrder('recent')"
+                      class="w-full px-3.5 py-2.5 text-xs font-bold flex items-center justify-between gap-2 transition">
+                      <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-[11px]"></i>
+                        <span>Por más reciente</span>
+                      </span>
+                      <i id="inv-sort-check-recent" class="fa-solid fa-check text-[11px]"></i>
+                    </button>
+                    <button type="button" id="inv-sort-opt-az" onclick="setInventorySortOrder('az')"
+                      class="w-full px-3.5 py-2.5 text-xs font-bold flex items-center justify-between gap-2 transition">
+                      <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-down-a-z text-[11px]"></i>
+                        <span>De la A a la Z</span>
+                      </span>
+                      <i id="inv-sort-check-az" class="fa-solid fa-check text-[11px] hidden"></i>
+                    </button>
+                    <button type="button" id="inv-sort-opt-oldest" onclick="setInventorySortOrder('oldest')"
+                      class="w-full px-3.5 py-2.5 text-xs font-bold flex items-center justify-between gap-2 transition">
+                      <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-hourglass-start text-[11px]"></i>
+                        <span>Por más antiguo</span>
+                      </span>
+                      <i id="inv-sort-check-oldest" class="fa-solid fa-check text-[11px] hidden"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -2215,6 +2277,7 @@
   <script>
     const STORAGE_KEY = 'alvir_moto_store_v3';
     const THEME_STORAGE_KEY = 'alvir_moto_store_theme_v1';
+    const INVENTORY_SORT_STORAGE_KEY = 'alvir_moto_store_inv_sort_v1';
 
     const firebaseConfig = {
       apiKey: "AIzaSyB9Zc2S-HQK42JTnOvYs4mwVvkTXcT-3Fo",
@@ -2283,7 +2346,81 @@
     let pendingDeleteId = null;
     let pendingCashflowDeleteId = null;
     let inventoryStockFilter = 'all';
+    let inventorySortOrder = 'recent'; // 'recent' | 'az' | 'oldest'
+    let invSortMenuOpen = false;
     let earningsFilterPreset = 'week';
+
+    function loadSavedInventorySort() {
+      const saved = localStorage.getItem(INVENTORY_SORT_STORAGE_KEY);
+      if (saved === 'az' || saved === 'oldest' || saved === 'recent') {
+        inventorySortOrder = saved;
+      } else {
+        inventorySortOrder = 'recent';
+      }
+      updateInventorySortUI();
+    }
+
+    function toggleInventorySortMenu(event) {
+      if (event) event.stopPropagation();
+      invSortMenuOpen = !invSortMenuOpen;
+      const menu = document.getElementById('inv-sort-dropdown-menu');
+      const chev = document.getElementById('inv-sort-chevron');
+      if (menu) menu.classList.toggle('hidden', !invSortMenuOpen);
+      if (chev) {
+        chev.classList.toggle('fa-chevron-down', !invSortMenuOpen);
+        chev.classList.toggle('fa-chevron-up', invSortMenuOpen);
+      }
+    }
+
+    function closeInventorySortMenu() {
+      invSortMenuOpen = false;
+      const menu = document.getElementById('inv-sort-dropdown-menu');
+      const chev = document.getElementById('inv-sort-chevron');
+      if (menu) menu.classList.add('hidden');
+      if (chev) {
+        chev.classList.add('fa-chevron-down');
+        chev.classList.remove('fa-chevron-up');
+      }
+    }
+
+    function setInventorySortOrder(orderMode) {
+      if (orderMode !== 'recent' && orderMode !== 'az' && orderMode !== 'oldest') return;
+      inventorySortOrder = orderMode;
+      localStorage.setItem(INVENTORY_SORT_STORAGE_KEY, inventorySortOrder);
+      closeInventorySortMenu();
+      updateInventorySortUI();
+      renderInventoryTable(document.getElementById('inventory-search')?.value || '');
+    }
+
+    function updateInventorySortUI() {
+      const labels = {
+        recent: 'Por más reciente',
+        az: 'De la A a la Z',
+        oldest: 'Por más antiguo'
+      };
+      const labelEl = document.getElementById('inv-sort-current-label');
+      if (labelEl) {
+        labelEl.textContent = labels[inventorySortOrder] || 'Por más reciente';
+      }
+      ['recent', 'az', 'oldest'].forEach(mode => {
+        const checkEl = document.getElementById(`inv-sort-check-${mode}`);
+        if (checkEl) {
+          checkEl.classList.toggle('hidden', inventorySortOrder !== mode);
+        }
+      });
+    }
+
+    function getSortedInventoryItems(itemsList, sortMode) {
+      const copy = [...itemsList];
+      if (sortMode === 'az') {
+        copy.sort((a, b) =>
+          String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' })
+        );
+      } else if (sortMode === 'oldest') {
+        copy.reverse();
+      }
+      return copy;
+    }
 
     function loadSavedTheme() {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -2524,6 +2661,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       loadSavedTheme();
+      loadSavedInventorySort();
       loadAppData();
       checkSession();
       setupEventListeners();
@@ -2733,6 +2871,9 @@
 
     function setupEventListeners() {
       document.addEventListener('click', (e) => {
+        if (invSortMenuOpen && !e.target.closest('.inv-sort-wrapper')) {
+          closeInventorySortMenu();
+        }
         if (openActionMenuId && !e.target.closest('.action-menu-wrapper')) {
           openActionMenuId = null;
           renderInventoryTable(document.getElementById('inventory-search').value);
@@ -3838,8 +3979,11 @@
       const query = filterText.toLowerCase().trim();
 
       updateInventoryFilterButtonsUI();
+      updateInventorySortUI();
 
-      const filtered = appData.inventory.filter(item => {
+      const sortedBase = getSortedInventoryItems(appData.inventory, inventorySortOrder);
+
+      const filtered = sortedBase.filter(item => {
         const st = Number(item.stock) || 0;
         if (inventoryStockFilter === 'in_stock' && st <= 0) return false;
         if (inventoryStockFilter === 'out_of_stock' && st > 0) return false;
@@ -4019,7 +4163,12 @@
 
       let totalUnits = 0;
 
-      appData.inventory.forEach((item, idx) => {
+      // Siempre ordenar de la A a la Z en la Hoja de Kardex al previsualizar e imprimir
+      const kardexSortedItems = [...appData.inventory].sort((a, b) =>
+        String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' })
+      );
+
+      kardexSortedItems.forEach((item, idx) => {
         const qty = Number(item.stock) || 0;
         totalUnits += qty;
 
@@ -5215,6 +5364,7 @@
     }
 
     function printDocument(type) {
+      closeInventorySortMenu();
       document.body.classList.remove('printing-receipt', 'printing-kardex');
       if (type === 'receipt') {
         document.body.classList.add('printing-receipt');
@@ -5222,12 +5372,14 @@
         document.body.classList.add('printing-kardex');
       }
 
+      window.scrollTo(0, 0);
+
       setTimeout(() => {
         window.print();
         setTimeout(() => {
           document.body.classList.remove('printing-receipt', 'printing-kardex');
-        }, 400);
-      }, 60);
+        }, 500);
+      }, 80);
     }
 
     function formatCurrency(amount) {
