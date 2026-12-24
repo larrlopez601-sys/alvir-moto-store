@@ -1283,19 +1283,44 @@
                   <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Método de Pago *</label>
                   <div class="grid grid-cols-2 gap-3">
                     <label class="cursor-pointer">
-                      <input type="radio" name="payment-method" value="Efectivo" checked class="peer sr-only" />
+                      <input type="radio" name="payment-method" value="Efectivo" checked onchange="toggleMultiplePaymentFields()" class="peer sr-only" />
                       <div class="p-3 rounded-xl border border-zinc-700 bg-zinc-950 peer-checked:border-rose-500 peer-checked:bg-zinc-900 flex items-center justify-center gap-2 font-bold text-xs text-zinc-300 peer-checked:text-white transition">
                         <i class="fa-solid fa-money-bill-wave text-emerald-500"></i>
                         <span>Efectivo</span>
                       </div>
                     </label>
                     <label class="cursor-pointer">
-                      <input type="radio" name="payment-method" value="Transferencia" class="peer sr-only" />
+                      <input type="radio" name="payment-method" value="Transferencia" onchange="toggleMultiplePaymentFields()" class="peer sr-only" />
                       <div class="p-3 rounded-xl border border-zinc-700 bg-zinc-950 peer-checked:border-rose-500 peer-checked:bg-zinc-900 flex items-center justify-center gap-2 font-bold text-xs text-zinc-300 peer-checked:text-white transition">
                         <i class="fa-solid fa-building-columns text-sky-500"></i>
                         <span>Transferencia</span>
                       </div>
                     </label>
+                  </div>
+                  <div class="mt-3">
+                    <label class="cursor-pointer block">
+                      <input type="radio" name="payment-method" value="Pago múltiple" onchange="toggleMultiplePaymentFields()" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border border-zinc-700 bg-zinc-950 peer-checked:border-rose-500 peer-checked:bg-zinc-900 flex items-center justify-center gap-2 font-bold text-xs text-zinc-300 peer-checked:text-white transition">
+                        <i class="fa-solid fa-layer-group text-amber-400"></i>
+                        <span>Pago múltiple</span>
+                      </div>
+                    </label>
+                  </div>
+                  <div id="multiple-payment-fields" class="hidden mt-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3 fade-in">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Distribuir pago entre efectivo y transferencia</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label for="pay-multi-cash" class="block text-xs font-semibold text-zinc-300 mb-1">Efectivo (C$) *</label>
+                        <input type="number" id="pay-multi-cash" min="0" step="0.01" placeholder="0.00" oninput="updateMultiplePaymentSummary()"
+                          class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500" />
+                      </div>
+                      <div>
+                        <label for="pay-multi-transfer" class="block text-xs font-semibold text-zinc-300 mb-1">Transferencia (C$) *</label>
+                        <input type="number" id="pay-multi-transfer" min="0" step="0.01" placeholder="0.00" oninput="updateMultiplePaymentSummary()"
+                          class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500" />
+                      </div>
+                    </div>
+                    <p id="pay-multi-summary" class="text-[11px] text-zinc-400 font-semibold">Suma ingresada: C$ 0.00</p>
                   </div>
                 </div>
 
@@ -3340,7 +3365,7 @@
       } else if (field === 'serial') {
         item.serial = String(rawVal).toUpperCase();
       } else if (field === 'stock') {
-        item.stock = Math.max(0, parseInt(rawVal, 10) || 0);
+        item.stock = rawVal === '' ? '' : Math.max(0, parseInt(rawVal, 10) || 0);
       } else if (field === 'cost') {
         item.cost = Math.max(0, parseFloat(rawVal) || 0);
       } else if (field === 'price') {
@@ -3446,9 +3471,9 @@
             <div class="grid grid-cols-3 gap-2">
               <div>
                 <span class="text-[10px] text-zinc-400 block">Unidades disp.</span>
-                <input type="number" min="0" step="1" value="${item.stock}"
+                <input type="number" min="0" step="1" value="${(item.stock === '' || item.stock === null || item.stock === undefined || Number(item.stock) === 0) ? '' : item.stock}" placeholder="0"
                   onchange="updateRefillStackField('${item.stackId}', 'stock', this.value)"
-                  class="w-full px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white rounded-lg text-xs font-extrabold" />
+                  class="w-full px-2.5 py-1.5 bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-lg text-xs font-extrabold" />
               </div>
               <div>
                 <span class="text-[10px] text-zinc-400 block">Precio costo (C$)</span>
@@ -4518,6 +4543,38 @@
       totalDisplay.textContent = formatCurrency(total);
     }
 
+    function toggleMultiplePaymentFields() {
+      const selected = document.querySelector('input[name="payment-method"]:checked')?.value;
+      const container = document.getElementById('multiple-payment-fields');
+      if (!container) return;
+      const isMulti = selected === 'Pago múltiple';
+      container.classList.toggle('hidden', !isMulti);
+      if (isMulti) {
+        updateMultiplePaymentSummary();
+      }
+    }
+
+    function updateMultiplePaymentSummary() {
+      const summaryEl = document.getElementById('pay-multi-summary');
+      if (!summaryEl) return;
+      const cashVal = Math.max(0, parseFloat(document.getElementById('pay-multi-cash')?.value) || 0);
+      const transferVal = Math.max(0, parseFloat(document.getElementById('pay-multi-transfer')?.value) || 0);
+      const sum = cashVal + transferVal;
+      const cartTotal = cart.reduce((s, item) => s + (item.price * item.qty), 0);
+      const diff = cartTotal - sum;
+      if (cartTotal > 0 && Math.abs(diff) < 0.01) {
+        summaryEl.textContent = `Suma ingresada: ${formatCurrency(sum)} (Coincide con el total)`;
+        summaryEl.className = 'text-[11px] text-emerald-400 font-semibold';
+      } else if (cartTotal > 0) {
+        const label = diff > 0 ? `Falta: ${formatCurrency(diff)}` : `Excede por: ${formatCurrency(Math.abs(diff))}`;
+        summaryEl.textContent = `Suma ingresada: ${formatCurrency(sum)} · ${label}`;
+        summaryEl.className = 'text-[11px] text-amber-400 font-semibold';
+      } else {
+        summaryEl.textContent = `Suma ingresada: ${formatCurrency(sum)}`;
+        summaryEl.className = 'text-[11px] text-zinc-400 font-semibold';
+      }
+    }
+
     function generateReceipt() {
       const clientName = document.getElementById('client-name').value.trim();
       const clientPhone = document.getElementById('client-phone').value.trim();
@@ -4540,6 +4597,26 @@
         return;
       }
 
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      let cashAmount = 0;
+      let transferAmount = 0;
+
+      if (paymentMethod === 'Pago múltiple') {
+        const rawCash = document.getElementById('pay-multi-cash')?.value;
+        const rawTransfer = document.getElementById('pay-multi-transfer')?.value;
+        cashAmount = Math.max(0, parseFloat(rawCash) || 0);
+        transferAmount = Math.max(0, parseFloat(rawTransfer) || 0);
+
+        if (cashAmount <= 0 || transferAmount <= 0) {
+          showToast('En pago múltiple, ingresa el monto en efectivo y el monto en transferencia.', 'error');
+          return;
+        }
+        if (Math.abs((cashAmount + transferAmount) - totalAmount) >= 0.01) {
+          showToast(`La suma (${formatCurrency(cashAmount + transferAmount)}) debe coincidir con el total (${formatCurrency(totalAmount)}).`, 'error');
+          return;
+        }
+      }
+
       cart.forEach(cartItem => {
         const invItem = appData.inventory.find(i => i.id === cartItem.id);
         if (invItem) {
@@ -4553,7 +4630,6 @@
         }
       });
 
-      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
       const nextNum = appData.receipts.length + 1;
       const receiptNumber = `REC-${String(nextNum).padStart(4, '0')}`;
       const now = new Date();
@@ -4571,6 +4647,7 @@
         clientName,
         clientPhone,
         paymentMethod,
+        ...(paymentMethod === 'Pago múltiple' ? { cashAmount, transferAmount } : {}),
         items: JSON.parse(JSON.stringify(cart)),
         total: totalAmount
       };
@@ -4581,6 +4658,13 @@
       document.getElementById('client-name').value = '';
       document.getElementById('client-phone').value = '';
       document.getElementById('billing-product-search').value = '';
+      const multiCashEl = document.getElementById('pay-multi-cash');
+      const multiTransferEl = document.getElementById('pay-multi-transfer');
+      if (multiCashEl) multiCashEl.value = '';
+      if (multiTransferEl) multiTransferEl.value = '';
+      const cashRadio = document.querySelector('input[name="payment-method"][value="Efectivo"]');
+      if (cashRadio) cashRadio.checked = true;
+      toggleMultiplePaymentFields();
       cart = [];
       renderCart();
       renderInventoryTable(document.getElementById('inventory-search').value);
@@ -4600,7 +4684,10 @@
       document.getElementById('rec-seller').textContent = receipt.seller;
       document.getElementById('rec-client-name').textContent = receipt.clientName;
       document.getElementById('rec-client-phone').textContent = receipt.clientPhone;
-      document.getElementById('rec-payment-method').textContent = receipt.paymentMethod;
+      const payLabel = receipt.paymentMethod === 'Pago múltiple'
+        ? `Pago múltiple (Efectivo: ${formatCurrency(receipt.cashAmount || 0)} · Transferencia: ${formatCurrency(receipt.transferAmount || 0)})`
+        : receipt.paymentMethod;
+      document.getElementById('rec-payment-method').textContent = payLabel;
       document.getElementById('rec-total').textContent = formatCurrency(receipt.total);
 
       const itemsList = document.getElementById('rec-items-list');
@@ -4780,7 +4867,9 @@
       filtered.forEach(({ rec, originalIdx }) => {
         const payBadge = rec.paymentMethod === 'Efectivo'
           ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-800/50"><i class="fa-solid fa-money-bill-wave"></i> Efectivo</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-950/80 text-sky-300 border border-sky-800/50"><i class="fa-solid fa-building-columns"></i> Transferencia</span>`;
+          : rec.paymentMethod === 'Pago múltiple'
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-950/80 text-amber-300 border border-amber-800/50" title="Efectivo: ${formatCurrency(rec.cashAmount || 0)} · Transferencia: ${formatCurrency(rec.transferAmount || 0)}"><i class="fa-solid fa-layer-group"></i> Pago múltiple</span>`
+            : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-950/80 text-sky-300 border border-sky-800/50"><i class="fa-solid fa-building-columns"></i> Transferencia</span>`;
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-zinc-800/40 transition';
@@ -4854,6 +4943,9 @@
         if (matchesBreakdown) {
           if (rec.paymentMethod === 'Efectivo') {
             cashTotal += amount;
+          } else if (rec.paymentMethod === 'Pago múltiple') {
+            cashTotal += Number(rec.cashAmount) || 0;
+            transferTotal += Number(rec.transferAmount) || 0;
           } else {
             transferTotal += amount;
           }
@@ -5218,6 +5310,9 @@
         const amt = Math.max(0, Number(rec.total) || 0);
         if (rec.paymentMethod === 'Efectivo') {
           cashBalance += amt;
+        } else if (rec.paymentMethod === 'Pago múltiple') {
+          cashBalance += Math.max(0, Number(rec.cashAmount) || 0);
+          bankBalance += Math.max(0, Number(rec.transferAmount) || 0);
         } else {
           bankBalance += amt;
         }
@@ -5225,17 +5320,48 @@
 
       const allMovements = [];
       appData.receipts.forEach((rec, idx) => {
-        allMovements.push({
-          id: `rec_${idx}_${rec.number}`,
-          isManual: false,
-          date: rec.date,
-          isoDate: rec.isoDate,
-          concept: `Venta ${rec.number} · ${rec.clientName || 'Cliente'}`,
-          subconcept: `Vendedor: ${rec.seller || ''}`,
-          method: rec.paymentMethod === 'Efectivo' ? 'Efectivo' : 'Transferencia',
-          amount: Math.max(0, Number(rec.total) || 0),
-          direction: 'in'
-        });
+        if (rec.paymentMethod === 'Pago múltiple') {
+          const cAmt = Math.max(0, Number(rec.cashAmount) || 0);
+          const tAmt = Math.max(0, Number(rec.transferAmount) || 0);
+          if (cAmt > 0) {
+            allMovements.push({
+              id: `rec_${idx}_${rec.number}_cash`,
+              isManual: false,
+              date: rec.date,
+              isoDate: rec.isoDate,
+              concept: `Venta ${rec.number} · ${rec.clientName || 'Cliente'} (Efectivo)`,
+              subconcept: `Pago múltiple · Vendedor: ${rec.seller || ''}`,
+              method: 'Efectivo',
+              amount: cAmt,
+              direction: 'in'
+            });
+          }
+          if (tAmt > 0) {
+            allMovements.push({
+              id: `rec_${idx}_${rec.number}_transfer`,
+              isManual: false,
+              date: rec.date,
+              isoDate: rec.isoDate,
+              concept: `Venta ${rec.number} · ${rec.clientName || 'Cliente'} (Transferencia)`,
+              subconcept: `Pago múltiple · Vendedor: ${rec.seller || ''}`,
+              method: 'Transferencia',
+              amount: tAmt,
+              direction: 'in'
+            });
+          }
+        } else {
+          allMovements.push({
+            id: `rec_${idx}_${rec.number}`,
+            isManual: false,
+            date: rec.date,
+            isoDate: rec.isoDate,
+            concept: `Venta ${rec.number} · ${rec.clientName || 'Cliente'}`,
+            subconcept: `Vendedor: ${rec.seller || ''}`,
+            method: rec.paymentMethod === 'Efectivo' ? 'Efectivo' : 'Transferencia',
+            amount: Math.max(0, Number(rec.total) || 0),
+            direction: 'in'
+          });
+        }
       });
 
       (appData.cashTransactions || []).forEach(tx => {
