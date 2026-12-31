@@ -1816,7 +1816,7 @@
                 </div>
                 <div>
                   <h2 class="text-base font-extrabold text-white">Corte y Reposición</h2>
-                  <p id="restock-cycle-subtitle" class="text-xs text-zinc-400">Lista automática de compras basada en ventas desde el último reinicio</p>
+                  <p id="restock-cycle-subtitle" class="text-xs text-zinc-400">Lista de compras de solo lectura (no modifica inventario, caja, flujo ni ganancias)</p>
                 </div>
               </div>
               <span id="restock-last-reset-badge" class="text-[11px] font-bold bg-zinc-800 text-zinc-300 px-3 py-1.5 rounded-full border border-zinc-700">
@@ -2637,6 +2637,8 @@
     const STORAGE_KEY = 'alvir_moto_store_v3';
     const THEME_STORAGE_KEY = 'alvir_moto_store_theme_v1';
     const INVENTORY_SORT_STORAGE_KEY = 'alvir_moto_store_inv_sort_v1';
+    // Clave local e independiente exclusiva para la pestaña Corte y Reposición (solo lectura del negocio)
+    const RESTOCK_STORAGE_KEY = 'alvir_moto_store_restock_local_v1';
 
     const firebaseConfig = {
       apiKey: "AIzaSyB9Zc2S-HQK42JTnOvYs4mwVvkTXcT-3Fo",
@@ -2687,13 +2689,15 @@
       users: [PRIMARY_ADMIN],
       inventory: [...DEFAULT_INVENTORY],
       receipts: [],
-      cashTransactions: [],
-      restockState: {
-        lastResetIso: null,
-        carryOverItems: [],
-        extraItems: [],
-        keepKeys: []
-      }
+      cashTransactions: []
+    };
+
+    // Estado 100% aislado de la lista de compras (NO se guarda en appData ni en Firestore)
+    let restockLocalState = {
+      lastResetIso: null,
+      carryOverItems: [],
+      extraItems: [],
+      keepKeys: []
     };
     let cart = [];
 
@@ -2967,16 +2971,7 @@
         : [...DEFAULT_INVENTORY];
       appData.receipts = Array.isArray(parsed.receipts) ? parsed.receipts : [];
       appData.cashTransactions = Array.isArray(parsed.cashTransactions) ? parsed.cashTransactions : [];
-      if (parsed.restockState && typeof parsed.restockState === 'object') {
-        appData.restockState = {
-          lastResetIso: parsed.restockState.lastResetIso || null,
-          carryOverItems: Array.isArray(parsed.restockState.carryOverItems) ? parsed.restockState.carryOverItems : [],
-          extraItems: Array.isArray(parsed.restockState.extraItems) ? parsed.restockState.extraItems : [],
-          keepKeys: Array.isArray(parsed.restockState.keepKeys) ? parsed.restockState.keepKeys : []
-        };
-      } else {
-        appData.restockState = { lastResetIso: null, carryOverItems: [], extraItems: [], keepKeys: [] };
-      }
+      // Corte y Reposición usa almacenamiento local independiente y NO se mezcla con appData ni con Firestore
       const secondaryUsers = Array.isArray(parsed.users)
         ? parsed.users
             .filter(u => u && u.username && u.username.toLowerCase() !== PRIMARY_ADMIN.username.toLowerCase())
@@ -3045,6 +3040,7 @@
       loadSavedTheme();
       loadSavedInventorySort();
       loadAppData();
+      loadRestockLocalState();
       checkSession();
       setupEventListeners();
       syncFromCloud();
@@ -6157,19 +6153,45 @@
     /* =========================================================================
        PESTAÑA: CORTE Y REPOSICIÓN (LISTA AUTOMÁTICA DE COMPRAS Y CORTE)
        ========================================================================= */
+    function loadRestockLocalState() {
+      try {
+        const raw = localStorage.getItem(RESTOCK_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          restockLocalState = {
+            lastResetIso: parsed.lastResetIso || null,
+            carryOverItems: Array.isArray(parsed.carryOverItems) ? parsed.carryOverItems : [],
+            extraItems: Array.isArray(parsed.extraItems) ? parsed.extraItems : [],
+            keepKeys: Array.isArray(parsed.keepKeys) ? parsed.keepKeys : []
+          };
+        }
+      } catch (e) {
+        console.warn('No se pudo leer la lista local de reposición:', e);
+      }
+      return restockLocalState;
+    }
+
+    function saveRestockLocalState() {
+      try {
+        localStorage.setItem(RESTOCK_STORAGE_KEY, JSON.stringify(restockLocalState));
+      } catch (e) {
+        console.warn('No se pudo guardar la lista local de reposición:', e);
+      }
+    }
+
     function ensureRestockState() {
-      if (!appData.restockState || typeof appData.restockState !== 'object') {
-        appData.restockState = {
+      if (!restockLocalState || typeof restockLocalState !== 'object') {
+        restockLocalState = {
           lastResetIso: null,
           carryOverItems: [],
           extraItems: [],
           keepKeys: []
         };
       }
-      if (!Array.isArray(appData.restockState.carryOverItems)) appData.restockState.carryOverItems = [];
-      if (!Array.isArray(appData.restockState.extraItems)) appData.restockState.extraItems = [];
-      if (!Array.isArray(appData.restockState.keepKeys)) appData.restockState.keepKeys = [];
-      return appData.restockState;
+      if (!Array.isArray(restockLocalState.carryOverItems)) restockLocalState.carryOverItems = [];
+      if (!Array.isArray(restockLocalState.extraItems)) restockLocalState.extraItems = [];
+      if (!Array.isArray(restockLocalState.keepKeys)) restockLocalState.keepKeys = [];
+      return restockLocalState;
     }
 
     function getRestockProductKey(item) {
@@ -6349,7 +6371,7 @@
         });
       }
 
-      saveAppData();
+      saveRestockLocalState();
       renderRestockView();
       document.getElementById('restock-extra-select').value = '';
       document.getElementById('restock-extra-cost').value = '';
@@ -6365,7 +6387,7 @@
       } else {
         state.keepKeys = state.keepKeys.filter(k => k !== key);
       }
-      saveAppData();
+      saveRestockLocalState();
       renderRestockView();
     }
 
@@ -6385,7 +6407,7 @@
       state.keepKeys = keptRows.map(r => r.key);
       state.lastResetIso = new Date().toISOString();
 
-      saveAppData();
+      saveRestockLocalState();
       renderRestockView();
 
       if (keptRows.length > 0) {
