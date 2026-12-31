@@ -873,6 +873,15 @@
               </span>
             </button>
 
+            <button type="button" id="tab-btn-restock" onclick="switchTab('restock')"
+              class="nav-item perm-restock w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-left text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">
+              <span class="flex items-center gap-3">
+                <i class="fa-solid fa-cart-flatbed w-4 text-center"></i>
+                <span>Corte y Reposición</span>
+              </span>
+              <span id="badge-restock-count" class="bg-zinc-200 text-zinc-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+
             <button type="button" id="tab-btn-users" onclick="switchTab('users')"
               class="nav-item owner-only w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-left text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">
               <span class="flex items-center gap-3">
@@ -1796,6 +1805,149 @@
           </div>
         </div>
 
+        <!-- PESTAÑA: CORTE Y REPOSICIÓN -->
+        <div id="view-restock" class="perm-restock hidden fade-in space-y-6">
+          <!-- Resumen del Corte -->
+          <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-950/70 text-rose-400 flex items-center justify-center text-base">
+                  <i class="fa-solid fa-cart-flatbed"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-extrabold text-white">Corte y Reposición</h2>
+                  <p id="restock-cycle-subtitle" class="text-xs text-zinc-400">Lista automática de compras basada en ventas desde el último reinicio</p>
+                </div>
+              </div>
+              <span id="restock-last-reset-badge" class="text-[11px] font-bold bg-zinc-800 text-zinc-300 px-3 py-1.5 rounded-full border border-zinc-700">
+                Ciclo activo
+              </span>
+            </div>
+
+            <!-- 4 Datos Principales del Corte -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-4 rounded-2xl border border-zinc-800 bg-zinc-950/70">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Total vendido</p>
+                <p id="restock-total-sales" class="text-xl sm:text-2xl font-extrabold text-white mt-1">C$ 0.00</p>
+                <p id="restock-sales-count" class="text-[11px] text-zinc-500 mt-0.5">0 ventas en este ciclo</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-amber-800/40 bg-zinc-950/70">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Costo total de reposición</p>
+                <p id="restock-total-cost" class="text-xl sm:text-2xl font-extrabold text-white mt-1">C$ 0.00</p>
+                <p class="text-[11px] text-zinc-500 mt-0.5">Ventas + unidades extra + conservados</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-rose-800/40 bg-zinc-950/70">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-rose-300">Gastos del período</p>
+                <p id="restock-total-expenses" class="text-xl sm:text-2xl font-extrabold text-white mt-1">C$ 0.00</p>
+                <p class="text-[11px] text-zinc-500 mt-0.5">Envíos, bolsas o comisiones (Caja y Flujo)</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-emerald-800/40 bg-zinc-950/70">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Ganancia neta libre</p>
+                <p id="restock-net-free" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1">C$ 0.00</p>
+                <p class="text-[11px] text-zinc-500 mt-0.5">Vendido − Reposición − Gastos</p>
+              </div>
+            </div>
+
+            <!-- Reparto 10% Fondo del Local / 90% Crecimiento de Inventario -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-950/60 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 block">10% Fondo del Local</span>
+                  <span class="text-[11px] text-zinc-400">Ahorro intocable</span>
+                </div>
+                <span id="restock-split-10" class="text-xl font-extrabold text-white">C$ 0.00</span>
+              </div>
+              <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-950/60 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 block">90% Crecimiento de Inventario</span>
+                  <span class="text-[11px] text-zinc-400">Reversión y expansión de stock</span>
+                </div>
+                <span id="restock-split-90" class="text-xl font-extrabold text-emerald-400">C$ 0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista Automática de Compras -->
+          <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
+            <div class="p-6 border-b border-zinc-800 flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-extrabold text-white">Lista de Compras del Ciclo</h3>
+                  <p class="text-xs text-zinc-400">Marca la casilla <strong>únicamente</strong> en los productos que NO lograste comprar para dejarlos en la próxima vuelta.</p>
+                </div>
+                <button type="button" onclick="toggleRestockExtraPanel()"
+                  class="px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Agregar extra (producto estrella)</span>
+                </button>
+              </div>
+
+              <!-- Panel rápido para agregar unidades extra -->
+              <div id="restock-extra-panel" class="hidden bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 space-y-3 fade-in">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-300">Agregar unidades extra a la lista de compras</p>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                  <div class="sm:col-span-5">
+                    <label for="restock-extra-select" class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Producto del inventario</label>
+                    <select id="restock-extra-select" onchange="onRestockExtraProductChange()"
+                      class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs font-semibold">
+                      <option value="">Selecciona un producto...</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-3">
+                    <label for="restock-extra-cost" class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Costo unitario (C$)</label>
+                    <input type="number" id="restock-extra-cost" min="0" step="0.01" placeholder="0.00"
+                      class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs font-bold" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="restock-extra-qty" class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Unidades extra</label>
+                    <input type="number" id="restock-extra-qty" min="1" step="1" value="1"
+                      class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white rounded-lg text-xs font-bold text-center" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <button type="button" onclick="addRestockExtraUnits()"
+                      class="w-full py-2 px-3 rounded-lg text-xs font-extrabold uppercase tracking-wider transition">
+                      Agregar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-zinc-950/70 border-b border-zinc-800 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    <th class="py-3.5 px-4 text-center w-20" title="Marca solo los que NO lograste comprar">No compré</th>
+                    <th class="py-3.5 px-5">Producto</th>
+                    <th class="py-3.5 px-4 text-center">Cant. total</th>
+                    <th class="py-3.5 px-4 text-right">Costo unit.</th>
+                    <th class="py-3.5 px-5 text-right">Subtotal compra</th>
+                  </tr>
+                </thead>
+                <tbody id="restock-table-body" class="divide-y divide-zinc-800/80 text-sm"></tbody>
+              </table>
+            </div>
+
+            <div id="restock-empty-state" class="hidden p-10 text-center text-zinc-400">
+              <i class="fa-solid fa-cart-shopping text-3xl mb-2"></i>
+              <p class="text-sm font-medium">No hay productos por reponer en este ciclo.</p>
+              <p class="text-xs text-zinc-500 mt-1">Las ventas nuevas aparecerán aquí agrupadas automáticamente.</p>
+            </div>
+
+            <!-- Pie con botón principal "Reiniciar lista" -->
+            <div class="p-5 bg-zinc-950/70 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p id="restock-keep-hint" class="text-xs text-zinc-400">
+                Al reiniciar, se eliminarán los artículos ya repuestos y se conservarán únicamente los que dejaste marcados.
+              </p>
+              <button type="button" onclick="resetRestockCycle()"
+                class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-extrabold rounded-xl transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider shrink-0">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Reiniciar lista</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- PESTAÑA CONFIGURACIÓN (TEMA Y PERFIL) -->
         <div id="view-settings" class="hidden fade-in space-y-6">
           <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-6">
@@ -2521,7 +2673,8 @@
         history: true,
         reports: true,
         earnings: true,
-        cashflow: true
+        cashflow: true,
+        restock: true
       }
     };
 
@@ -2534,7 +2687,13 @@
       users: [PRIMARY_ADMIN],
       inventory: [...DEFAULT_INVENTORY],
       receipts: [],
-      cashTransactions: []
+      cashTransactions: [],
+      restockState: {
+        lastResetIso: null,
+        carryOverItems: [],
+        extraItems: [],
+        keepKeys: []
+      }
     };
     let cart = [];
 
@@ -2749,7 +2908,8 @@
           history: true,
           reports: true,
           earnings: true,
-          cashflow: true
+          cashflow: true,
+          restock: true
         };
       }
       const rawPerms = (user && user.permissions && typeof user.permissions === 'object') ? user.permissions : {};
@@ -2760,7 +2920,8 @@
         history: Boolean(rawPerms.history ?? legacyAdmin),
         reports: Boolean(rawPerms.reports ?? legacyAdmin),
         earnings: Boolean(rawPerms.earnings ?? legacyAdmin),
-        cashflow: Boolean(rawPerms.cashflow ?? legacyAdmin)
+        cashflow: Boolean(rawPerms.cashflow ?? legacyAdmin),
+        restock: Boolean(rawPerms.restock ?? (rawPerms.inventory || legacyAdmin))
       };
     }
 
@@ -2806,6 +2967,16 @@
         : [...DEFAULT_INVENTORY];
       appData.receipts = Array.isArray(parsed.receipts) ? parsed.receipts : [];
       appData.cashTransactions = Array.isArray(parsed.cashTransactions) ? parsed.cashTransactions : [];
+      if (parsed.restockState && typeof parsed.restockState === 'object') {
+        appData.restockState = {
+          lastResetIso: parsed.restockState.lastResetIso || null,
+          carryOverItems: Array.isArray(parsed.restockState.carryOverItems) ? parsed.restockState.carryOverItems : [],
+          extraItems: Array.isArray(parsed.restockState.extraItems) ? parsed.restockState.extraItems : [],
+          keepKeys: Array.isArray(parsed.restockState.keepKeys) ? parsed.restockState.keepKeys : []
+        };
+      } else {
+        appData.restockState = { lastResetIso: null, carryOverItems: [], extraItems: [], keepKeys: [] };
+      }
       const secondaryUsers = Array.isArray(parsed.users)
         ? parsed.users
             .filter(u => u && u.username && u.username.toLowerCase() !== PRIMARY_ADMIN.username.toLowerCase())
@@ -2849,6 +3020,7 @@
             renderSalesReports();
             renderEarningsReport();
             renderCashflowView();
+            renderRestockView();
           }
         }
       } catch (err) {
@@ -2977,6 +3149,10 @@
       document.querySelectorAll('aside .perm-cashflow, nav .perm-cashflow').forEach(el => {
         el.classList.toggle('hidden', !perms.cashflow);
       });
+
+      document.querySelectorAll('aside .perm-restock, nav .perm-restock').forEach(el => {
+        el.classList.toggle('hidden', !perms.restock);
+      });
     }
 
     function getDefaultTabForUser() {
@@ -3011,6 +3187,7 @@
       renderSalesReports();
       renderEarningsReport();
       renderCashflowView();
+      renderRestockView();
       updateDashboardStats();
       initCashflowDefaultDate();
 
@@ -3356,6 +3533,7 @@
       if (tabName === 'reports') return Boolean(currentUser.permissions?.reports);
       if (tabName === 'earnings') return Boolean(currentUser.permissions?.earnings);
       if (tabName === 'cashflow') return Boolean(currentUser.permissions?.cashflow);
+      if (tabName === 'restock') return Boolean(currentUser.permissions?.restock);
       return false;
     }
 
@@ -3364,7 +3542,7 @@
         tabName = getDefaultTabForUser();
       }
 
-      const views = ['inventory', 'billing', 'history', 'reports', 'earnings', 'cashflow', 'settings', 'users'];
+      const views = ['inventory', 'billing', 'history', 'reports', 'earnings', 'cashflow', 'restock', 'settings', 'users'];
       views.forEach(v => {
         const viewEl = document.getElementById(`view-${v}`);
         const btnEl = document.getElementById(`tab-btn-${v}`);
@@ -3396,6 +3574,8 @@
         renderEarningsReport();
       } else if (tabName === 'cashflow') {
         renderCashflowView();
+      } else if (tabName === 'restock') {
+        renderRestockView();
       } else if (tabName === 'settings') {
         renderProfileInfoPanel();
         applyAppTheme(currentAppTheme, false);
@@ -4863,6 +5043,7 @@
       renderSalesReports();
       renderEarningsReport();
       renderCashflowView();
+      renderRestockView();
 
       openReceiptModal(newReceipt);
       showToast(`Recibo ${receiptNumber} emitido.`, 'success');
@@ -5971,6 +6152,308 @@
           document.body.classList.remove('printing-receipt', 'printing-kardex');
         }, 500);
       }, 80);
+    }
+
+    /* =========================================================================
+       PESTAÑA: CORTE Y REPOSICIÓN (LISTA AUTOMÁTICA DE COMPRAS Y CORTE)
+       ========================================================================= */
+    function ensureRestockState() {
+      if (!appData.restockState || typeof appData.restockState !== 'object') {
+        appData.restockState = {
+          lastResetIso: null,
+          carryOverItems: [],
+          extraItems: [],
+          keepKeys: []
+        };
+      }
+      if (!Array.isArray(appData.restockState.carryOverItems)) appData.restockState.carryOverItems = [];
+      if (!Array.isArray(appData.restockState.extraItems)) appData.restockState.extraItems = [];
+      if (!Array.isArray(appData.restockState.keepKeys)) appData.restockState.keepKeys = [];
+      return appData.restockState;
+    }
+
+    function getRestockProductKey(item) {
+      const idPart = item.id ? String(item.id) : '';
+      const namePart = String(item.name || '').trim().toLowerCase();
+      return idPart || namePart || 'producto';
+    }
+
+    function buildRestockCycleData() {
+      const state = ensureRestockState();
+      const resetDate = state.lastResetIso ? new Date(state.lastResetIso) : null;
+      const itemsMap = new Map();
+
+      let totalSales = 0;
+      let salesCount = 0;
+      let totalExpenses = 0;
+
+      // 1. Cargar artículos que quedaron marcados del ciclo anterior
+      state.carryOverItems.forEach(ci => {
+        const key = ci.key || getRestockProductKey(ci);
+        const qty = Math.max(0, Number(ci.qty) || 0);
+        const unitCost = Math.max(0, Number(ci.unitCost) || 0);
+        if (qty <= 0) return;
+        itemsMap.set(key, {
+          key,
+          id: ci.id || null,
+          name: ci.name || 'Producto',
+          qty,
+          unitCost
+        });
+      });
+
+      // 2. Sumar automáticamente las ventas registradas desde el último reinicio
+      (appData.receipts || []).forEach(rec => {
+        const recDate = parseReceiptDate(rec);
+        if (resetDate && recDate && recDate <= resetDate) return;
+
+        salesCount++;
+        totalSales += Math.max(0, Number(rec.total) || 0);
+
+        const recItems = Array.isArray(rec.items) ? rec.items : [];
+        recItems.forEach(it => {
+          const qty = Math.max(0, Number(it.qty) || 0);
+          if (qty <= 0) return;
+          const key = getRestockProductKey(it);
+          const invMatch = (appData.inventory || []).find(p => p.id === it.id);
+          const unitCost = (typeof it.cost === 'number' && !isNaN(it.cost) && it.cost >= 0)
+            ? it.cost
+            : (invMatch ? Math.max(0, Number(invMatch.cost) || 0) : Math.max(0, Number(it.price) || 0));
+
+          const existing = itemsMap.get(key);
+          if (existing) {
+            existing.qty += qty;
+            if (!existing.unitCost && unitCost > 0) existing.unitCost = unitCost;
+          } else {
+            itemsMap.set(key, {
+              key,
+              id: it.id || null,
+              name: it.name || 'Producto',
+              qty,
+              unitCost
+            });
+          }
+        });
+      });
+
+      // 3. Sumar unidades extra agregadas manualmente para productos estrella
+      state.extraItems.forEach(ex => {
+        const key = ex.key || getRestockProductKey(ex);
+        const qty = Math.max(0, Number(ex.qty) || 0);
+        const unitCost = Math.max(0, Number(ex.unitCost) || 0);
+        if (qty <= 0) return;
+        const existing = itemsMap.get(key);
+        if (existing) {
+          existing.qty += qty;
+          if (unitCost > 0) existing.unitCost = unitCost;
+        } else {
+          itemsMap.set(key, {
+            key,
+            id: ex.id || null,
+            name: ex.name || 'Producto',
+            qty,
+            unitCost
+          });
+        }
+      });
+
+      // 4. Sumar gastos operativos (envíos, bolsas, comisiones) registrados en Caja y Flujo desde el último reinicio
+      (appData.cashTransactions || []).forEach(tx => {
+        if (tx.type !== 'expense') return;
+        const txDate = parseReceiptDate(tx);
+        if (resetDate && txDate && txDate <= resetDate) return;
+        totalExpenses += Math.max(0, Number(tx.amount) || 0);
+      });
+
+      const rows = Array.from(itemsMap.values()).sort((a, b) =>
+        String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' })
+      );
+
+      const totalRestockCost = rows.reduce((sum, r) => sum + (r.qty * r.unitCost), 0);
+      const netFree = totalSales - totalRestockCost - totalExpenses;
+      const positiveNet = Math.max(0, netFree);
+      const split10 = positiveNet * 0.10;
+      const split90 = positiveNet * 0.90;
+
+      return {
+        rows,
+        totalSales,
+        salesCount,
+        totalRestockCost,
+        totalExpenses,
+        netFree,
+        split10,
+        split90
+      };
+    }
+
+    function toggleRestockExtraPanel() {
+      const panel = document.getElementById('restock-extra-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        populateRestockExtraSelect();
+      }
+    }
+
+    function populateRestockExtraSelect() {
+      const select = document.getElementById('restock-extra-select');
+      if (!select) return;
+      const sorted = [...(appData.inventory || [])].sort((a, b) =>
+        String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' })
+      );
+      select.innerHTML = `<option value="">Selecciona un producto...</option>` +
+        sorted.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} (Costo: ${formatCurrency(p.cost || 0)})</option>`).join('');
+    }
+
+    function onRestockExtraProductChange() {
+      const prodId = document.getElementById('restock-extra-select')?.value;
+      const costEl = document.getElementById('restock-extra-cost');
+      if (!costEl) return;
+      const prod = (appData.inventory || []).find(p => p.id === prodId);
+      if (prod) {
+        costEl.value = Number(prod.cost || 0).toFixed(2);
+      } else {
+        costEl.value = '';
+      }
+    }
+
+    function addRestockExtraUnits() {
+      const prodId = document.getElementById('restock-extra-select')?.value;
+      const qty = Math.max(1, parseInt(document.getElementById('restock-extra-qty')?.value, 10) || 1);
+      const customCost = parseFloat(document.getElementById('restock-extra-cost')?.value);
+
+      if (!prodId) {
+        showToast('Selecciona un producto para agregar unidades extra.', 'error');
+        return;
+      }
+
+      const prod = (appData.inventory || []).find(p => p.id === prodId);
+      if (!prod) return;
+
+      const unitCost = (!isNaN(customCost) && customCost >= 0) ? customCost : Math.max(0, Number(prod.cost) || 0);
+      const state = ensureRestockState();
+      const key = getRestockProductKey(prod);
+
+      const existing = state.extraItems.find(e => e.key === key);
+      if (existing) {
+        existing.qty += qty;
+        existing.unitCost = unitCost;
+      } else {
+        state.extraItems.push({
+          key,
+          id: prod.id,
+          name: prod.name,
+          qty,
+          unitCost
+        });
+      }
+
+      saveAppData();
+      renderRestockView();
+      document.getElementById('restock-extra-select').value = '';
+      document.getElementById('restock-extra-cost').value = '';
+      document.getElementById('restock-extra-qty').value = '1';
+      document.getElementById('restock-extra-panel').classList.add('hidden');
+      showToast(`Se agregaron +${qty} und. extra de "${prod.name}".`, 'success');
+    }
+
+    function toggleRestockKeepItem(key, isChecked) {
+      const state = ensureRestockState();
+      if (isChecked) {
+        if (!state.keepKeys.includes(key)) state.keepKeys.push(key);
+      } else {
+        state.keepKeys = state.keepKeys.filter(k => k !== key);
+      }
+      saveAppData();
+      renderRestockView();
+    }
+
+    function resetRestockCycle() {
+      const data = buildRestockCycleData();
+      const state = ensureRestockState();
+      const keptRows = data.rows.filter(r => state.keepKeys.includes(r.key));
+
+      state.carryOverItems = keptRows.map(r => ({
+        key: r.key,
+        id: r.id,
+        name: r.name,
+        qty: r.qty,
+        unitCost: r.unitCost
+      }));
+      state.extraItems = [];
+      state.keepKeys = keptRows.map(r => r.key);
+      state.lastResetIso = new Date().toISOString();
+
+      saveAppData();
+      renderRestockView();
+
+      if (keptRows.length > 0) {
+        showToast(`Lista reiniciada. Se conservaron ${keptRows.length} producto(s) marcados.`, 'success');
+      } else {
+        showToast('Lista reiniciada. Contadores en cero para el nuevo ciclo.', 'success');
+      }
+    }
+
+    function renderRestockView() {
+      const tbody = document.getElementById('restock-table-body');
+      const emptyState = document.getElementById('restock-empty-state');
+      const badgeEl = document.getElementById('badge-restock-count');
+      if (!tbody || !emptyState) return;
+
+      const state = ensureRestockState();
+      const data = buildRestockCycleData();
+
+      if (badgeEl) badgeEl.textContent = data.rows.length;
+
+      const resetBadge = document.getElementById('restock-last-reset-badge');
+      if (resetBadge) {
+        if (state.lastResetIso) {
+          const d = new Date(state.lastResetIso);
+          resetBadge.textContent = `Último reinicio: ${d.toLocaleDateString('es-NI', { day: '2-digit', month: '2-digit', year: 'numeric' })} ${d.toLocaleTimeString('es-NI', { hour: '2-digit', minute: '2-digit' })}`;
+        } else {
+          resetBadge.textContent = 'Primer ciclo (todo lo vendido)';
+        }
+      }
+
+      document.getElementById('restock-total-sales').textContent = formatCurrency(data.totalSales);
+      document.getElementById('restock-sales-count').textContent = `${data.salesCount} ${data.salesCount === 1 ? 'venta' : 'ventas'} en este ciclo`;
+      document.getElementById('restock-total-cost').textContent = formatCurrency(data.totalRestockCost);
+      document.getElementById('restock-total-expenses').textContent = formatCurrency(data.totalExpenses);
+
+      const netEl = document.getElementById('restock-net-free');
+      netEl.textContent = formatCurrency(data.netFree);
+      netEl.className = `text-xl sm:text-2xl font-extrabold mt-1 ${data.netFree >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      document.getElementById('restock-split-10').textContent = formatCurrency(data.split10);
+      document.getElementById('restock-split-90').textContent = formatCurrency(data.split90);
+
+      tbody.innerHTML = '';
+      if (data.rows.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      data.rows.forEach(row => {
+        const isKept = state.keepKeys.includes(row.key);
+        const subtotal = row.qty * row.unitCost;
+        const tr = document.createElement('tr');
+        tr.className = `transition ${isKept ? 'bg-zinc-950/70' : 'hover:bg-zinc-800/40'}`;
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 text-center">
+            <input type="checkbox" ${isKept ? 'checked' : ''}
+              onchange="toggleRestockKeepItem('${escapeHTML(row.key)}', this.checked)"
+              class="w-4 h-4 accent-rose-600 rounded cursor-pointer"
+              title="Marcar si NO lograste comprar este artículo" />
+          </td>
+          <td class="py-3.5 px-5 font-bold text-white text-xs">${escapeHTML(row.name)}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-zinc-100 text-xs">${row.qty}</td>
+          <td class="py-3.5 px-4 text-right font-semibold text-zinc-300 text-xs">${formatCurrency(row.unitCost)}</td>
+          <td class="py-3.5 px-5 text-right font-extrabold text-white text-xs">${formatCurrency(subtotal)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
     }
 
     function formatCurrency(amount) {
